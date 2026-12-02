@@ -1,0 +1,13 @@
+Algoritmo;Cluster;N_Pacientes;Proporcao (%);Malignidade (%);Bethesda_IV (%);Idade_Media;Tamanho_Medio_cm
+K-Medoids;Cluster 0;227;45,4;9,7;33,0;51,2;2,37
+K-Medoids;Cluster 1;164;32,8;28,0;79,3;53,6;2,94
+K-Medoids;Cluster 2;109;21,8;68,8;42,2;53,0;2,06
+Hierárquico;Cluster 0;365;73,0;15,1;50,4;51,9;2,63
+Hierárquico;Cluster 1;133;26,6;64,7;50,4;53,7;2,1
+Hierárquico;Cluster 2;2;0,4;100,0;0,0;38,5;2,05
+K-Prototypes;Cluster 0;194;38,8;25,3;62,4;55,4;3,26
+K-Prototypes;Cluster 1;161;32,2;40,4;42,9;60,8;1,82
+K-Prototypes;Cluster 2;145;29,0;20,0;42,1;39,0;2,2
+LCA;Cluster 0;126;25,2;14,3;44,4;52,3;1,63
+LCA;Cluster 1;109;21,8;68,8;48,6;53,2;2,1
+LCA;Cluster 2;265;53,0;18,9;53,6;52,0;3,05
