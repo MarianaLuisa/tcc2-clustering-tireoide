@@ -73,7 +73,7 @@ def executar_bateria_testes():
         "Valor Obtido": f"{taxa_v_idade:.2f}% violações",
         "Limiar de Sucesso": "0,00% de violações",
         "Status": "APROVADO" if taxa_v_idade == 0 else "REPROVADO",
-        "Fonte / Referência": "Diretrizes ATA (Haugen et al. 2016)"
+        "Fonte / Referência": "Premissa definida pelos autores"
     }
     resultados_compilados.append(res_1_1)
     print(f"  -> Teste 1.1 (Idade Biológica): {res_1_1['Status']} ({res_1_1['Valor Obtido']})")
@@ -87,7 +87,7 @@ def executar_bateria_testes():
         "Valor Obtido": f"{taxa_v_tam:.2f}% violações",
         "Limiar de Sucesso": "0,00% de violações",
         "Status": "APROVADO" if taxa_v_tam == 0 else "REPROVADO",
-        "Fonte / Referência": "ACR TI-RADS (Tessler et al. 2017)"
+        "Fonte / Referência": "Premissa definida pelos autores"
     }
     resultados_compilados.append(res_1_2)
     print(f"  -> Teste 1.2 (Tamanho do Nódulo): {res_1_2['Status']} ({res_1_2['Valor Obtido']})")
@@ -154,7 +154,8 @@ def executar_bateria_testes():
     print(f"  -> Teste 2.1 (KS-Test Idade): {res_2_1['Status']} ({res_2_1['Valor Obtido']})")
 
     # 2.2 Distância de Wasserstein na Idade
-    # Gera distribuição teórica de referência equivalente
+    # Gera distribuição teórica de referência equivalente com semente fixa
+    np.random.seed(42)
     amostra_ref_idade = np.random.normal(52, 12, 500)
     w_dist_idade = stats.wasserstein_distance(df['idade'], amostra_ref_idade)
     res_2_2 = {
@@ -263,7 +264,7 @@ def executar_bateria_testes():
             "Valor Obtido": f"OR = {odds_ratio:.2f}",
             "Limiar de Sucesso": "OR > 10,0 (Gradiente pronunciado no cenário sintético)",
             "Status": "APROVADO" if odds_ratio > 10.0 else "REPROVADO",
-            "Fonte / Referência": "Cibas & Ali (2017); Tessler et al. (2017)"
+            "Fonte / Referência": "Premissa definida pelos autores"
         }
         resultados_compilados.append(res_4_2)
         print(f"  -> Teste 4.2 (Odds Ratio Alto vs Baixo Risco): {res_4_2['Status']} ({res_4_2['Valor Obtido']})")
@@ -291,10 +292,10 @@ def executar_bateria_testes():
     ]
     is_categorical = [c not in ['idade', 'usg_tamanho_nodulo_maior'] for c in colunas_features]
     
-    # Executa K-Medoids de referência na base toda
+    # Executa K-Medoids de referência na base toda (com inicialização build)
     dist_full = gower.gower_matrix(df[colunas_features], cat_features=is_categorical)
     np.fill_diagonal(dist_full, 0.0)
-    kmed_full = KMedoids(n_clusters=3, metric='precomputed', random_state=42, method='pam')
+    kmed_full = KMedoids(n_clusters=3, metric='precomputed', init='build', random_state=42, method='pam')
     labels_full = kmed_full.fit_predict(dist_full)
     
     # 50 repetições com subamostragem de 80% sem reposição
@@ -307,7 +308,7 @@ def executar_bateria_testes():
         dist_sub = gower.gower_matrix(sub_features, cat_features=is_categorical)
         np.fill_diagonal(dist_sub, 0.0)
         
-        kmed_sub = KMedoids(n_clusters=3, metric='precomputed', random_state=b, method='pam')
+        kmed_sub = KMedoids(n_clusters=3, metric='precomputed', init='build', random_state=b, method='pam')
         labels_sub = kmed_sub.fit_predict(dist_sub)
         
         # Compara com os rótulos do modelo completo para as mesmas instâncias
@@ -322,8 +323,8 @@ def executar_bateria_testes():
         "Teste / Métrica": "Adjusted Rand Index Médio (Subamostragem 50x / 80% sem reposição)",
         "Valor Obtido": f"ARI = {ari_medio:.4f} (dp = {ari_std:.4f}; {n_lt_05}/{n_sub} < 0,50)",
         "Limiar de Sucesso": "ARI > 0,70 (Partição estável e reprodutível)",
-        "Status": "APROVADO" if ari_medio > 0.70 else "ALERTA",
-        "Fonte / Referência": "Jansen et al. (2026) / J. Clin. Epidemiol."
+        "Status": "APROVADO" if ari_medio > 0.70 else "MODERADO (Abaixo de 0,70)",
+        "Fonte / Referência": "Premissa definida pelos autores (base conceitual em Jansen et al. 2026)"
     }
     resultados_compilados.append(res_5_1)
     print(f"  -> Teste 5.1 (Subamostragem ARI): {res_5_1['Status']} ({res_5_1['Valor Obtido']})")
@@ -380,13 +381,13 @@ def executar_bateria_testes():
         f.write("### A. Consistência e Plausibilidade Clínica (*Sanity Checks*)\n")
         f.write("Todos os 500 registros sintéticos respeitam os limites paramétricos de idade e tamanho definidos na simulação. Não houve violação às regras determinísticas de pontuação cumulativa do **ACR TI-RADS (2017)**, e 100% dos casos pertencem às categorias de citologia indeterminada (Bethesda III e IV).\n\n")
         f.write("### B. Aderência Estatística Univariada (*Fidelity*)\n")
-        f.write("As distribuições univariadas de idade, sexo e categorias Bethesda aderem aos parâmetros programados na simulação (com inspiração epidemiológica em *Durante et al. 2018*, *Haugen et al. 2016* e *Cibas e Ali 2017*), com Distância de Wasserstein inferior a 1 ano na idade.\n\n")
+        f.write(f"As distribuições univariadas de idade, sexo e categorias Bethesda aderem aos parâmetros programados na simulação (com inspiração epidemiológica em *Durante et al. 2018*, *Haugen et al. 2016* e *Cibas e Ali 2017*), com Distância de Wasserstein igual a {w_dist_idade:.2f} anos na idade (abaixo do limiar de 2,00 anos).\n\n")
         f.write("### C. Coerência Multivariada na Simulação (*Associations*)\n")
-        f.write(f"O teste de V de Cramér mostrou associação forte entre microcalcificações e a pontuação ACR TI-RADS calculada ($V = {v_cramer_micro:.4f}$), indicando que o gerador sintético preservou a covariância morfológica esperada entre os descritores programados.\n\n")
+        f.write(f"O teste de V de Cramér mostrou associação esperada entre microcalcificações e a pontuação ACR TI-RADS calculada ($V = {v_cramer_micro:.4f}$), refletindo a soma determinística de pontos definida pelo sistema.\n\n")
         f.write("### D. Confronto Exploratório com o Desfecho Sintético\n")
         f.write(f"O confronto exploratório dos clusters com o desfecho simulado (mantido oculto no agrupamento) indicou associação significativa no teste Qui-Quadrado ($\\chi^2 = {chi2_clin:.2f}, p < 0,001$) e razão de chances de $\\text{{OR}} = {odds_ratio:.2f}$ entre os grupos extremos. Por se tratar de dados sintéticos, esses achados demonstram consistência de prova de conceito, e não suporte direto à decisão clínica.\n\n")
         f.write("### E. Estabilidade de Agrupamento (*Subsampling Stability*)\n")
-        f.write(f"Nas 50 repetições de subamostragem sem reposição com 80% da amostra, o Adjusted Rand Index médio foi de $\\text{{ARI}} = {ari_medio:.4f}$ (acima de 0,70), indicando estabilidade algorítmica da partição na base sintética; isso não equivale à descoberta de estruturas biológicas independentes.\n\n")
+        f.write(f"Nas 50 repetições de subamostragem sem reposição com 80% da amostra (inicialização `build`), o Adjusted Rand Index médio foi de $\\text{{ARI}} = {ari_medio:.4f}$ (dp = {ari_std:.4f}; {n_lt_05}/50 rodadas abaixo de 0,50), indicando estabilidade moderada e variável da partição na base sintética; isso não equivale à descoberta de estruturas biológicas independentes.\n\n")
         f.write("### F. Privacidade e Conformidade com a LGPD (*Zero Disclosure Risk*)\n")
         f.write(f"A base apresentou {taxa_unicidade:.1f}% de perfis sintéticos distintos, sem clonagem exata de registros e sem uso de prontuários reais, em conformidade com a LGPD e a Resolução CNS nº 466/2012.\n")
 

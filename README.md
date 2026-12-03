@@ -14,7 +14,8 @@ Metodologia_Scripts_Resultados/
 │   ├── pipeline_clustering.py             # Pipeline K-Medoids (Gower), Hierárquico, PCA e MDS
 │   ├── executar_comparacao_algoritmos.py  # Comparação dos 4 paradigmas (k=2..6) e ARI
 │   ├── executar_analise_perfis_e_sementes.py # Recuperação dos perfis latentes (seed 42 e 30 sementes)
-│   └── executar_testes_validacao.py       # Checagens de consistência clínica, diversidade e utilidade
+│   ├── executar_composicao_grupos.py      # Composição dos grupos frente aos perfis, R² e AIC/BIC
+│   └── executar_testes_validacao.py       # Checagens de consistência clínica, diversidade e estabilidade
 └── 03_Resultados/
     ├── comparacao_4_algoritmos/       # Métricas e estratificação dos 4 algoritmos
     └── kmedoids_e_figuras/            # Figuras principais e perfis clínicos (K-Medoids)
@@ -47,6 +48,14 @@ Principais bibliotecas utilizadas: `numpy`, `pandas`, `gower`, `scikit-learn`, `
 4. **Análise complementar de recuperação dos perfis latentes (semente 42 e 30 sementes):**
    ```bash
    python 02_Scripts_Clustering/executar_analise_perfis_e_sementes.py
+   ```
+5. **Composição detalhada dos grupos, métricas R² e critérios AIC/BIC:**
+   ```bash
+   python 02_Scripts_Clustering/executar_composicao_grupos.py
+   ```
+6. **Suíte de validação e estabilidade (`init='build'`):**
+   ```bash
+   python 02_Scripts_Clustering/executar_testes_validacao.py
    ```
 
 > **Nota sobre validação cega:** A variável de desfecho histopatológico (`cancer_de_tireoide`) é isolada antes do cálculo da Matriz de Dissimilaridade de Gower e da execução de todos os algoritmos, sendo utilizada apenas *a posteriori* para validação externa das taxas de malignidade por cluster.
