@@ -28,7 +28,7 @@ def calcular_acr_tirads(conteudo, ecogenicidade, contorno, formato, microcalc):
     return 4 if pontos <= 6 else 5
 
 
-def gerar_base_nodulos_sinteticos(n_amostras=500, random_state=42):
+def gerar_base_nodulos_sinteticos(n_amostras=500, random_state=42, retornar_perfis=False):
     np.random.seed(random_state)
     
     # 1. Identificadores
@@ -172,6 +172,13 @@ def gerar_base_nodulos_sinteticos(n_amostras=500, random_state=42):
         'diagnostico_definitivo': diagnosticos
     })
     
+    if retornar_perfis:
+        df_perfis = pd.DataFrame({
+            'id_nodulo': ids_nodulos,
+            'perfil_latente': perfis,
+        })
+        return df, df_perfis
+
     return df
 
 if __name__ == "__main__":

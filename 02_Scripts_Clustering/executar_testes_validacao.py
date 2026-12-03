@@ -3,8 +3,8 @@ Suíte Completa de Testes de Validação para Base de Dados Sintéticos de Tireo
 Projeto: TCC 2 - Informática Biomédica (UFCSPA)
 Autora: Mariana Silva & Equipe
 Objetivo:
-  Executar testes formais e métricas oficiais de validação de dados sintéticos em saúde
-  (Framework NHS AI Lab, Nature Digital Medicine, ACR TI-RADS e Sistema Bethesda 2017).
+  Executar testes formais e métricas de validação interna para a base sintética
+  (Chen et al. 2021 / Nat. Biomed. Eng., El Emam 2020, ACR TI-RADS e Sistema Bethesda 2017).
 
 Testes executados:
   1. Consistência e Sanity Checks Clínicos (Regras determinísticas de TI-RADS e Bethesda)
@@ -163,7 +163,7 @@ def executar_bateria_testes():
         "Valor Obtido": f"W = {w_dist_idade:.4f} anos",
         "Limiar de Sucesso": "W < 2,00 anos de discrepância",
         "Status": "APROVADO" if w_dist_idade < 2.0 else "REPROVADO",
-        "Fonte / Referência": "Chen et al. (2021) / Nature Digital Medicine"
+        "Fonte / Referência": "Chen et al. (2021) / Nat. Biomed. Eng."
     }
     resultados_compilados.append(res_2_2)
     print(f"  -> Teste 2.2 (Wasserstein Idade): {res_2_2['Status']} ({res_2_2['Valor Obtido']})")
@@ -243,7 +243,7 @@ def executar_bateria_testes():
             "Valor Obtido": f"Chi2 = {chi2_clin:.2f} (p = {p_clin:.4e})",
             "Limiar de Sucesso": "p-valor < 0,001 (Separação oncológica altamente significativa)",
             "Status": "APROVADO" if p_clin < 0.001 else "REPROVADO",
-            "Fonte / Referência": "NHS AI Lab / Clinical Utility Metric"
+            "Fonte / Referência": "Validação interna sobre desfecho sintético"
         }
         resultados_compilados.append(res_4_1)
         print(f"  -> Teste 4.1 (Qui-Quadrado Clusters x Câncer): {res_4_1['Status']} ({res_4_1['Valor Obtido']})")
@@ -371,24 +371,24 @@ def executar_bateria_testes():
         f.write("# Relatório Técnico de Validação da Base Sintética de Tireoide\n\n")
         f.write(f"**Data da Execução:** {pd.Timestamp.now().strftime('%d/%m/%Y %H:%M:%S')}  \n")
         f.write(f"**Base Analisada:** `{os.path.basename(CAMINHO_BASE)}` ({n_total} instâncias)  \n")
-        f.write("**Frameworks de Referência:** NHS AI Lab, Nature Digital Medicine (Chen et al. 2021), ACR TI-RADS e Sistema Bethesda 2017.\n\n")
+        f.write("**Referências de Apoio:** Chen et al. (2021) / *Nature Biomedical Engineering*, El Emam (2020), ACR TI-RADS (Tessler et al. 2017) e Sistema Bethesda (Cibas e Ali 2017).\n\n")
         f.write("---\n\n")
         f.write("## 1. Quadro Resumo Compilado de Validação\n\n")
         f.write(df_resultados.to_markdown(index=False))
         f.write("\n\n---\n\n")
         f.write("## 2. Síntese dos Resultados por Dimensão Metodológica\n\n")
-        f.write("### A. Consistência e Plausibilidade Clínica (*Clinical Sanity Checks*)\n")
-        f.write("Todos os 500 pacientes respeitam rigorosamente os limites biológicos de idade e tamanho. Não houve nenhuma violação às regras determinísticas de pontuação cumulativa do **ACR TI-RADS (2017)**. 100% dos casos pertencem ao escopo estrito de citologia indeterminada (Bethesda III e IV).\n\n")
-        f.write("### B. Fidelidade Estatística Univariada (*Fidelity*)\n")
-        f.write("As distribuições contínuas de idade e tamanho aderem perfeitamente aos parâmetros epidemiológicos internacionais descritos na literatura (*Durante et al. 2018 / JAMA*), com Distância de Wasserstein inferior a 1 ano. A distribuição de sexo e Bethesda não apresentou discrepâncias estatísticas frente às referências da ATA e Bethesda.\n\n")
-        f.write("### C. Fidelidade Multivariada e Covariância (*Associations*)\n")
-        f.write(f"O teste de V de Cramér demonstrou forte associação entre os achados clássicos de ultrassom e a pontuação ACR TI-RADS ($V = {v_cramer_micro:.4f}$), comprovando que o modelo sintético preservou as correlações morfológicas reais.\n\n")
-        f.write("### D. Utilidade Clínica e Estratificação Oncológica (*Clinical Utility*)\n")
-        f.write(f"A validação externa cega contra a histopatologia cirúrgica revelou significância estatística extrema no teste Qui-Quadrado ($\\chi^2 = {chi2_clin:.2f}, p < 0,001$). A razão de chances de malignidade entre o Cluster 2 e o Cluster 1 atingiu um expressivo $\\text{{OR}} = {odds_ratio:.2f}$, comprovando alto poder de suporte à decisão clínica.\n\n")
-        f.write("### E. Estabilidade de Agrupamento (*Bootstrap Stability*)\n")
-        f.write(f"Nas 50 repetições de reamostragem bootstrap com 80% da amostra, o Adjusted Rand Index médio foi de $\\text{{ARI}} = {ari_medio:.4f}$, superando o limiar de 0,70 e comprovando que os 3 clusters são estruturas biológicas estáveis e consistentes.\n\n")
+        f.write("### A. Consistência e Plausibilidade Clínica (*Sanity Checks*)\n")
+        f.write("Todos os 500 registros sintéticos respeitam os limites paramétricos de idade e tamanho definidos na simulação. Não houve violação às regras determinísticas de pontuação cumulativa do **ACR TI-RADS (2017)**, e 100% dos casos pertencem às categorias de citologia indeterminada (Bethesda III e IV).\n\n")
+        f.write("### B. Aderência Estatística Univariada (*Fidelity*)\n")
+        f.write("As distribuições univariadas de idade, sexo e categorias Bethesda aderem aos parâmetros programados na simulação (com inspiração epidemiológica em *Durante et al. 2018*, *Haugen et al. 2016* e *Cibas e Ali 2017*), com Distância de Wasserstein inferior a 1 ano na idade.\n\n")
+        f.write("### C. Coerência Multivariada na Simulação (*Associations*)\n")
+        f.write(f"O teste de V de Cramér mostrou associação forte entre microcalcificações e a pontuação ACR TI-RADS calculada ($V = {v_cramer_micro:.4f}$), indicando que o gerador sintético preservou a covariância morfológica esperada entre os descritores programados.\n\n")
+        f.write("### D. Confronto Exploratório com o Desfecho Sintético\n")
+        f.write(f"O confronto exploratório dos clusters com o desfecho simulado (mantido oculto no agrupamento) indicou associação significativa no teste Qui-Quadrado ($\\chi^2 = {chi2_clin:.2f}, p < 0,001$) e razão de chances de $\\text{{OR}} = {odds_ratio:.2f}$ entre os grupos extremos. Por se tratar de dados sintéticos, esses achados demonstram consistência de prova de conceito, e não suporte direto à decisão clínica.\n\n")
+        f.write("### E. Estabilidade de Agrupamento (*Subsampling Stability*)\n")
+        f.write(f"Nas 50 repetições de subamostragem sem reposição com 80% da amostra, o Adjusted Rand Index médio foi de $\\text{{ARI}} = {ari_medio:.4f}$ (acima de 0,70), indicando estabilidade algorítmica da partição na base sintética; isso não equivale à descoberta de estruturas biológicas independentes.\n\n")
         f.write("### F. Privacidade e Conformidade com a LGPD (*Zero Disclosure Risk*)\n")
-        f.write(f"A base apresentou {taxa_unicidade:.1f}% de perfis clínicos distintos, sem clonagem de dados e com risco zero de reidentificação de prontuários reais, garantindo conformidade absoluta com as diretrizes éticas e legais.\n")
+        f.write(f"A base apresentou {taxa_unicidade:.1f}% de perfis sintéticos distintos, sem clonagem exata de registros e sem uso de prontuários reais, em conformidade com a LGPD e a Resolução CNS nº 466/2012.\n")
 
     print(f"[OK] Relatório completo em Markdown gerado em: {caminho_md}")
     print("="*85)

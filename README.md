@@ -13,6 +13,7 @@ Metodologia_Scripts_Resultados/
 ├── 02_Scripts_Clustering/
 │   ├── pipeline_clustering.py             # Pipeline K-Medoids (Gower), Hierárquico, PCA e MDS
 │   ├── executar_comparacao_algoritmos.py  # Comparação dos 4 paradigmas (k=2..6) e ARI
+│   ├── executar_analise_perfis_e_sementes.py # Recuperação dos perfis latentes (seed 42 e 30 sementes)
 │   └── executar_testes_validacao.py       # Checagens de consistência clínica, diversidade e utilidade
 └── 03_Resultados/
     ├── comparacao_4_algoritmos/       # Métricas e estratificação dos 4 algoritmos
@@ -43,6 +44,10 @@ Principais bibliotecas utilizadas: `numpy`, `pandas`, `gower`, `scikit-learn`, `
    ```bash
    python 02_Scripts_Clustering/executar_comparacao_algoritmos.py
    ```
+4. **Análise complementar de recuperação dos perfis latentes (semente 42 e 30 sementes):**
+   ```bash
+   python 02_Scripts_Clustering/executar_analise_perfis_e_sementes.py
+   ```
 
 > **Nota sobre validação cega:** A variável de desfecho histopatológico (`cancer_de_tireoide`) é isolada antes do cálculo da Matriz de Dissimilaridade de Gower e da execução de todos os algoritmos, sendo utilizada apenas *a posteriori* para validação externa das taxas de malignidade por cluster.
 
@@ -51,4 +56,6 @@ Principais bibliotecas utilizadas: `numpy`, `pandas`, `gower`, `scikit-learn`, `
 * `03_Resultados/comparacao_4_algoritmos/varredura_k_4_algoritmos.csv`: Silhueta Média, Custo (K-Prototypes) e BIC/AIC (LCA) para $k \in [2, 6]$.
 * `03_Resultados/comparacao_4_algoritmos/estratificacao_risco_4_algoritmos.csv`: distribuição de nódulos e taxa de malignidade por cluster em $k = 3$ para cada algoritmo.
 * `03_Resultados/comparacao_4_algoritmos/matriz_concordancia_ari.csv`: Índice de Rand Ajustado (ARI) entre os quatro paradigmas.
+* `03_Resultados/comparacao_4_algoritmos/perfis_latentes_semente_42.csv`: perfis latentes geradores da semente 42 salvos em arquivo separado (mantidos fora de `nodulos_sinteticos_500.csv`).
+* `03_Resultados/comparacao_4_algoritmos/sensibilidade_30_sementes.csv`: ARI frente aos perfis latentes e seleção por BIC em 30 sementes independentes (0 a 29).
 * `03_Resultados/kmedoids_e_figuras/`: curvas de silhueta, dendrograma hierárquico, projeções PCA/MDS e perfil clínico detalhado dos clusters do K-Medoids.
