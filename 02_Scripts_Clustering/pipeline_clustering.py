@@ -112,7 +112,7 @@ def avaliar_numero_clusters(dist_matrix, dir_saida, k_min=2, k_max=6):
     silhouette_scores = []
     
     for k in k_range:
-        kmedoids = KMedoids(n_clusters=k, metric='precomputed', random_state=42, method='pam')
+        kmedoids = KMedoids(n_clusters=k, metric='precomputed', init='build', random_state=42, method='pam')
         labels = kmedoids.fit_predict(dist_matrix)
         score = silhouette_score(dist_matrix, labels, metric='precomputed')
         silhouette_scores.append(score)
@@ -126,11 +126,13 @@ def avaliar_numero_clusters(dist_matrix, dir_saida, k_min=2, k_max=6):
     plt.figure(figsize=(7, 4.5), dpi=300)
     plt.grid(True, linestyle=':', alpha=0.6)
     plt.plot(k_range, silhouette_scores, marker='o', linewidth=2.5, color='#c04500', markersize=8)
-    plt.axvline(x=melhor_k, color='dimgray', linestyle='--', linewidth=1.5, label=f'k Ótimo ({melhor_k})')
+    plt.axvline(x=melhor_k, color='dimgray', linestyle='--', linewidth=1.5, label=f'k ótimo pela silhueta ({melhor_k})')
+    plt.axvline(x=3, color='#2b6cb0', linestyle=':', linewidth=1.6, label='k adotado via BIC (3)')
     plt.title('Coeficiente de Silhueta Médio por k (K-Medoids)', fontsize=12, fontweight='bold', pad=10)
     plt.xlabel('Número de Clusters (k)', fontsize=10)
     plt.ylabel('Score de Silhueta', fontsize=10)
     plt.xticks(k_range)
+    plt.legend(frameon=True, loc='upper right')
     plt.tight_layout()
     
     nome_fig = "curva_silhueta_kmedoids.png"
@@ -150,7 +152,7 @@ def executar_kmedoids(dist_matrix, n_clusters=3):
     Retorna os rótulos e os índices dos medoides reais.
     """
     print(f"\n[4] Ajustando K-Medoids com k={n_clusters}...")
-    kmedoids = KMedoids(n_clusters=n_clusters, metric='precomputed', random_state=42, method='pam')
+    kmedoids = KMedoids(n_clusters=n_clusters, metric='precomputed', init='build', random_state=42, method='pam')
     labels = kmedoids.fit_predict(dist_matrix)
     medoid_indices = kmedoids.medoid_indices_
     
