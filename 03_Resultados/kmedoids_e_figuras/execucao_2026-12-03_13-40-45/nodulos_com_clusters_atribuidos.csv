@@ -1,0 +1,501 @@
+id_paciente;id_nodulo;idade;sexo;citologia;usg_tamanho_nodulo_maior;usg_conteudo_nodulo;usg_ecogenicidade_nodulo;usg_contorno_nodulo;usg_formato;usg_halo_nodulo;usg_fluxo_nodulo;usg_microcalcificacoes;usg_linfonodos;usg_acr_nodulo;cancer_de_tireoide;neoplasia_com_niftp;diagnostico_definitivo;cluster
+PAC_001;NOD_001;29;1;4;3.3;1;2;1;1;2;2;0;0;1;0;0;Bócio Coloide / Nódulo Hiperplásico;0
+PAC_002;NOD_002;56;1;4;1.9;2;3;2;1;2;2;1;1;5;0;0;Tireoidite de Hashimoto / Nódulo Hipoecoico Benigno;0
+PAC_003;NOD_003;56;1;4;4.0;2;1;1;1;1;3;0;0;3;0;1;NIFTP (Neoplasia Folicular Não-Invasiva);0
+PAC_004;NOD_004;50;2;4;3.3;2;1;1;1;1;2;0;0;3;0;0;Adenoma Folicular Benigno;0
+PAC_005;NOD_005;22;2;3;3.4;3;2;1;1;1;2;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_006;NOD_006;48;1;4;2.3;3;2;1;1;99;2;0;0;3;1;1;Carcinoma Papilífero Variante Folicular;0
+PAC_007;NOD_007;61;1;4;1.4;3;1;1;1;99;1;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_008;NOD_008;76;1;3;2.7;2;3;3;1;2;2;1;0;5;0;0;Tireoidite de Hashimoto / Nódulo Hipoecoico Benigno;2
+PAC_009;NOD_009;57;1;4;2.9;2;2;1;1;2;3;0;0;4;0;0;Adenoma Folicular Benigno;0
+PAC_010;NOD_010;27;2;3;3.3;2;1;1;1;1;3;0;0;3;0;0;Adenoma Folicular Benigno;1
+PAC_011;NOD_011;47;2;3;2.0;2;1;1;1;1;1;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_012;NOD_012;42;1;3;2.9;2;2;3;2;2;3;0;1;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_013;NOD_013;56;1;4;2.8;2;2;3;1;2;2;0;0;4;0;0;Tireoidite de Hashimoto / Nódulo Hipoecoico Benigno;0
+PAC_014;NOD_014;42;1;3;3.4;3;1;1;1;1;1;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_015;NOD_015;82;1;3;3.1;3;1;1;1;1;1;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_016;NOD_016;44;1;3;1.8;2;2;1;1;1;1;0;0;4;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_017;NOD_017;61;1;4;1.2;2;1;1;1;2;2;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;0
+PAC_018;NOD_018;53;1;3;4.0;3;2;1;1;2;3;0;0;3;0;1;NIFTP (Neoplasia Folicular Não-Invasiva);0
+PAC_019;NOD_019;51;1;3;3.1;2;1;1;1;2;2;0;0;3;0;0;Adenoma Folicular Benigno;0
+PAC_020;NOD_020;37;1;3;3.2;2;1;1;1;1;2;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_021;NOD_021;56;2;3;4.3;2;2;1;1;2;2;0;0;4;0;0;Adenoma Folicular Benigno;0
+PAC_022;NOD_022;44;1;4;1.6;3;1;1;1;1;2;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_023;NOD_023;27;1;3;2.4;3;1;1;1;1;2;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_024;NOD_024;39;1;3;3.6;1;2;1;1;1;1;0;0;1;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_025;NOD_025;59;1;4;4.2;2;1;1;1;2;2;0;0;3;1;1;Carcinoma Folicular;0
+PAC_026;NOD_026;79;1;4;1.1;2;2;3;2;2;3;1;0;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_027;NOD_027;52;1;4;2.7;3;2;1;1;99;1;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_028;NOD_028;50;1;4;2.4;3;1;1;1;1;3;0;0;2;0;0;Adenoma Folicular Benigno;1
+PAC_029;NOD_029;66;2;3;2.6;2;1;2;1;2;2;0;0;4;0;0;Adenoma Folicular Benigno;0
+PAC_030;NOD_030;60;1;3;3.4;2;1;1;1;1;1;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_031;NOD_031;57;1;4;1.8;3;2;1;1;1;3;0;0;3;0;0;Adenoma Folicular Benigno;1
+PAC_032;NOD_032;67;2;3;1.8;1;1;1;1;1;2;0;0;1;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_033;NOD_033;52;1;3;3.7;3;2;1;1;1;1;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_034;NOD_034;34;1;3;1.8;2;3;2;2;2;3;1;1;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_035;NOD_035;54;1;3;2.1;2;2;3;1;2;2;0;1;4;0;0;Tireoidite de Hashimoto / Nódulo Hipoecoico Benigno;0
+PAC_036;NOD_036;73;2;4;2.1;2;3;3;2;2;3;1;0;5;0;0;Tireoidite de Hashimoto / Nódulo Hipoecoico Benigno;2
+PAC_037;NOD_037;31;1;4;2.7;3;1;1;1;2;2;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;0
+PAC_038;NOD_038;64;1;4;3.7;1;1;1;1;1;1;0;0;1;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_039;NOD_039;55;1;4;3.6;2;1;2;1;1;2;0;0;4;0;0;Adenoma Folicular Benigno;0
+PAC_040;NOD_040;62;1;4;2.6;2;2;1;1;1;3;1;0;5;0;0;Adenoma Folicular Benigno;0
+PAC_041;NOD_041;79;1;4;3.1;2;1;1;1;1;1;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_042;NOD_042;22;2;4;3.6;2;2;2;1;1;2;0;0;4;0;0;Adenoma Folicular Benigno;0
+PAC_043;NOD_043;41;1;3;3.1;3;1;1;1;1;2;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_044;NOD_044;41;1;3;1.9;2;3;2;1;2;3;0;1;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_045;NOD_045;60;2;3;3.7;3;1;1;1;1;1;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_046;NOD_046;70;1;4;4.0;3;1;1;1;1;2;0;0;2;0;0;Adenoma Folicular Benigno;1
+PAC_047;NOD_047;40;1;3;1.4;1;2;1;1;1;1;0;0;1;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_048;NOD_048;79;1;4;4.4;2;2;1;1;2;3;0;0;4;1;1;Carcinoma Folicular;0
+PAC_049;NOD_049;46;1;3;3.0;3;2;1;1;2;3;0;0;3;0;0;Adenoma Folicular Benigno;1
+PAC_050;NOD_050;59;2;4;1.3;2;2;1;1;99;2;0;0;4;0;0;Bócio Coloide / Nódulo Hiperplásico;0
+PAC_051;NOD_051;46;2;3;2.8;2;2;2;1;2;2;1;0;5;1;1;Carcinoma Papilífero Clássico;0
+PAC_052;NOD_052;62;1;4;1.6;2;3;2;2;2;3;1;0;5;0;0;Tireoidite de Hashimoto / Nódulo Hipoecoico Benigno;2
+PAC_053;NOD_053;60;2;4;2.7;2;2;3;2;2;3;1;1;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_054;NOD_054;52;1;3;1.9;2;3;2;1;2;2;1;0;5;0;0;Tireoidite de Hashimoto / Nódulo Hipoecoico Benigno;2
+PAC_055;NOD_055;28;1;3;3.5;3;2;1;1;1;3;1;0;4;0;0;Adenoma Folicular Benigno;1
+PAC_056;NOD_056;37;1;4;1.3;2;2;3;2;2;3;1;0;5;0;0;Tireoidite de Hashimoto / Nódulo Hipoecoico Benigno;2
+PAC_057;NOD_057;58;1;3;2.1;3;2;1;1;99;2;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_058;NOD_058;44;1;4;3.2;1;2;1;1;1;1;0;0;1;0;0;Bócio Coloide / Nódulo Hiperplásico;0
+PAC_059;NOD_059;41;1;3;3.5;1;2;1;1;99;2;0;0;1;0;0;Bócio Coloide / Nódulo Hiperplásico;0
+PAC_060;NOD_060;53;1;3;2.6;2;1;1;1;1;2;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_061;NOD_061;60;1;4;1.4;2;1;1;1;1;2;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;0
+PAC_062;NOD_062;39;1;3;2.7;3;2;1;1;1;2;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_063;NOD_063;58;1;4;2.5;2;3;2;2;2;3;0;1;5;0;0;Tireoidite de Hashimoto / Nódulo Hipoecoico Benigno;2
+PAC_064;NOD_064;62;1;3;3.1;3;2;1;1;1;1;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_065;NOD_065;52;1;3;1.9;3;2;1;1;1;2;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_066;NOD_066;53;2;4;2.5;3;1;2;1;2;2;0;0;4;0;0;Adenoma Folicular Benigno;0
+PAC_067;NOD_067;30;1;3;2.8;3;2;1;1;99;2;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_068;NOD_068;63;1;3;1.0;2;2;3;2;2;3;1;0;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_069;NOD_069;37;1;4;3.3;2;1;1;1;1;2;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;0
+PAC_070;NOD_070;49;2;3;1.2;2;3;2;2;2;2;1;1;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_071;NOD_071;43;2;4;1.0;2;2;3;2;2;3;0;1;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_072;NOD_072;43;1;4;3.4;3;1;1;1;1;2;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_073;NOD_073;39;1;4;1.5;2;1;1;1;1;1;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_074;NOD_074;51;1;3;2.7;2;2;2;1;2;2;1;0;5;0;0;Tireoidite de Hashimoto / Nódulo Hipoecoico Benigno;0
+PAC_075;NOD_075;56;1;4;1.6;2;1;2;1;1;3;0;0;4;0;0;Adenoma Folicular Benigno;1
+PAC_076;NOD_076;57;1;4;1.5;2;1;1;1;1;2;0;0;3;0;0;Adenoma Folicular Benigno;0
+PAC_077;NOD_077;63;1;3;1.4;2;2;3;2;2;2;1;0;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_078;NOD_078;59;1;4;3.5;3;1;1;1;2;1;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_079;NOD_079;49;1;3;2.9;3;1;1;1;1;1;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_080;NOD_080;67;2;4;1.8;2;1;1;1;2;2;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;0
+PAC_081;NOD_081;40;1;4;3.2;2;3;2;2;2;2;0;0;5;1;1;Carcinoma Papilífero Clássico;0
+PAC_082;NOD_082;61;2;4;3.7;2;1;1;1;2;2;0;0;3;0;0;Adenoma Folicular Benigno;0
+PAC_083;NOD_083;50;1;4;3.5;2;1;1;1;1;2;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;0
+PAC_084;NOD_084;73;1;4;2.8;1;1;1;1;99;1;0;0;1;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_085;NOD_085;55;2;3;2.5;3;1;1;1;1;1;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_086;NOD_086;48;1;4;2.2;2;1;1;1;1;2;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;0
+PAC_087;NOD_087;33;2;3;1.7;2;1;2;1;1;2;0;0;4;0;0;Adenoma Folicular Benigno;1
+PAC_088;NOD_088;48;1;3;2.0;2;2;1;1;2;3;0;0;4;0;1;NIFTP (Neoplasia Folicular Não-Invasiva);0
+PAC_089;NOD_089;48;1;4;1.0;2;2;2;1;2;2;1;0;5;1;1;Carcinoma Papilífero Clássico;0
+PAC_090;NOD_090;46;1;3;3.6;2;2;1;1;1;3;0;0;4;0;0;Adenoma Folicular Benigno;0
+PAC_091;NOD_091;52;1;3;1.6;3;1;1;1;1;2;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_092;NOD_092;53;1;4;4.4;2;1;2;1;2;3;0;0;4;0;1;NIFTP (Neoplasia Folicular Não-Invasiva);0
+PAC_093;NOD_093;59;1;4;1.8;2;2;3;2;2;2;1;0;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_094;NOD_094;38;1;4;3.2;3;1;1;1;2;3;0;0;2;1;1;Carcinoma Folicular;0
+PAC_095;NOD_095;34;2;3;2.4;2;3;3;2;2;2;1;0;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_096;NOD_096;41;1;4;1.5;2;2;1;1;2;3;1;0;5;0;1;NIFTP (Neoplasia Folicular Não-Invasiva);0
+PAC_097;NOD_097;38;1;4;2.7;2;2;1;1;2;3;1;0;5;0;0;Adenoma Folicular Benigno;0
+PAC_098;NOD_098;33;1;4;1.5;3;1;2;1;1;3;0;0;4;0;0;Adenoma Folicular Benigno;1
+PAC_099;NOD_099;41;1;4;2.0;3;1;1;1;1;2;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_100;NOD_100;40;1;3;1.5;3;1;1;1;1;2;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_101;NOD_101;68;1;3;2.6;3;2;1;1;1;2;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_102;NOD_102;51;1;4;2.1;2;2;2;1;1;2;0;0;4;0;0;Adenoma Folicular Benigno;0
+PAC_103;NOD_103;73;1;3;1.4;2;1;1;1;1;2;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_104;NOD_104;42;1;3;1.8;2;2;1;1;1;3;0;0;4;0;0;Adenoma Folicular Benigno;1
+PAC_105;NOD_105;56;2;3;1.8;2;3;3;2;2;2;0;0;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_106;NOD_106;42;1;3;1.4;3;1;1;1;1;1;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_107;NOD_107;42;1;3;3.9;2;2;1;1;2;2;0;0;4;0;0;Adenoma Folicular Benigno;0
+PAC_108;NOD_108;52;2;4;2.4;2;3;3;1;2;3;1;0;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_109;NOD_109;41;1;4;2.4;2;1;1;1;2;2;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;0
+PAC_110;NOD_110;52;1;4;1.6;3;1;1;1;2;1;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_111;NOD_111;45;1;4;3.3;3;1;1;1;1;1;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_112;NOD_112;56;1;3;3.6;2;1;1;1;1;2;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_113;NOD_113;55;2;3;2.9;2;3;2;2;2;2;1;1;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_114;NOD_114;51;1;3;1.6;2;2;2;2;2;2;1;0;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_115;NOD_115;81;1;3;3.8;2;1;1;1;1;2;0;0;3;0;0;Adenoma Folicular Benigno;1
+PAC_116;NOD_116;48;2;4;2.2;2;2;2;2;2;3;0;0;5;0;0;Tireoidite de Hashimoto / Nódulo Hipoecoico Benigno;2
+PAC_117;NOD_117;40;1;4;1.0;2;2;2;2;2;2;1;1;5;0;0;Tireoidite de Hashimoto / Nódulo Hipoecoico Benigno;2
+PAC_118;NOD_118;57;1;3;1.5;1;1;1;1;1;1;0;0;1;1;1;Carcinoma Papilífero Variante Folicular;1
+PAC_119;NOD_119;33;1;4;2.3;2;2;2;2;2;3;0;0;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_120;NOD_120;62;1;4;3.7;2;1;1;1;1;2;0;0;3;0;0;Adenoma Folicular Benigno;0
+PAC_121;NOD_121;40;1;3;2.2;2;3;2;2;2;2;1;0;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_122;NOD_122;51;1;3;1.8;2;3;3;2;2;3;1;0;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_123;NOD_123;50;1;4;2.9;3;1;1;1;1;1;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_124;NOD_124;63;1;3;3.1;3;1;1;1;1;2;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_125;NOD_125;42;1;3;2.0;3;1;1;1;1;1;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_126;NOD_126;67;1;3;3.8;2;1;2;1;1;3;0;0;4;0;0;Adenoma Folicular Benigno;1
+PAC_127;NOD_127;55;1;4;2.7;2;2;2;2;2;3;1;1;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_128;NOD_128;40;1;4;2.6;2;3;2;1;2;3;0;0;5;1;1;Carcinoma Papilífero Clássico;0
+PAC_129;NOD_129;58;1;3;1.8;1;2;1;1;1;1;0;0;1;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_130;NOD_130;53;2;4;4.0;2;2;1;1;2;3;0;0;4;0;0;Adenoma Folicular Benigno;0
+PAC_131;NOD_131;55;1;3;4.3;2;1;1;1;2;2;0;0;3;1;1;Carcinoma Folicular;0
+PAC_132;NOD_132;52;1;4;3.2;3;1;1;1;1;1;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_133;NOD_133;37;2;4;2.7;3;2;1;1;1;1;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_134;NOD_134;49;1;4;2.0;3;1;1;1;1;1;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_135;NOD_135;54;1;3;2.8;2;3;3;2;2;3;1;0;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_136;NOD_136;54;1;3;2.2;3;1;1;1;1;2;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_137;NOD_137;47;1;4;2.7;2;2;1;1;1;3;0;0;4;0;0;Adenoma Folicular Benigno;0
+PAC_138;NOD_138;37;1;3;3.3;2;2;1;1;2;3;1;0;5;0;0;Adenoma Folicular Benigno;2
+PAC_139;NOD_139;24;1;4;1.5;2;1;1;1;1;2;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;0
+PAC_140;NOD_140;56;1;3;1.6;2;3;3;1;2;3;1;0;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_141;NOD_141;55;2;3;3.2;2;3;3;2;2;3;1;1;5;0;0;Tireoidite de Hashimoto / Nódulo Hipoecoico Benigno;2
+PAC_142;NOD_142;35;2;3;1.8;2;1;1;1;1;2;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_143;NOD_143;53;1;3;1.5;2;1;1;1;2;3;0;0;3;0;0;Adenoma Folicular Benigno;1
+PAC_144;NOD_144;53;1;3;1.3;2;2;1;1;99;1;0;0;4;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_145;NOD_145;43;1;3;3.4;3;1;1;1;1;1;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_146;NOD_146;46;1;4;1.8;3;1;1;1;99;1;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_147;NOD_147;50;1;3;4.4;2;1;1;1;1;3;1;0;4;0;0;Adenoma Folicular Benigno;1
+PAC_148;NOD_148;80;1;4;3.7;2;2;1;1;2;2;0;0;4;0;0;Adenoma Folicular Benigno;0
+PAC_149;NOD_149;78;1;4;1.8;2;1;1;1;1;1;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_150;NOD_150;63;2;4;2.4;2;2;1;1;1;1;0;0;4;1;1;Carcinoma Papilífero Variante Folicular;0
+PAC_151;NOD_151;26;1;4;2.9;2;3;3;1;2;2;1;0;5;0;0;Tireoidite de Hashimoto / Nódulo Hipoecoico Benigno;0
+PAC_152;NOD_152;51;2;4;2.7;3;1;1;1;1;1;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_153;NOD_153;45;1;3;2.4;1;1;1;1;1;1;0;0;1;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_154;NOD_154;66;1;3;3.8;2;2;1;1;2;3;0;0;4;0;0;Adenoma Folicular Benigno;0
+PAC_155;NOD_155;33;1;3;3.0;2;2;3;1;2;2;1;1;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_156;NOD_156;67;1;4;3.7;1;1;1;1;1;2;0;0;1;0;0;Bócio Coloide / Nódulo Hiperplásico;0
+PAC_157;NOD_157;40;1;4;4.5;2;1;1;1;1;2;0;0;3;0;0;Adenoma Folicular Benigno;0
+PAC_158;NOD_158;66;1;3;3.1;2;2;3;1;2;3;1;1;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_159;NOD_159;60;1;3;3.5;2;1;1;1;1;2;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_160;NOD_160;45;2;3;3.7;2;1;1;1;2;3;0;0;3;0;0;Adenoma Folicular Benigno;0
+PAC_161;NOD_161;46;1;3;2.0;3;1;1;1;1;2;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_162;NOD_162;55;1;4;2.5;2;1;1;1;2;3;0;0;3;1;1;Carcinoma Folicular;0
+PAC_163;NOD_163;59;1;4;2.3;2;2;1;1;1;3;0;0;4;0;0;Adenoma Folicular Benigno;0
+PAC_164;NOD_164;65;1;3;4.4;2;1;1;1;2;2;0;0;3;0;0;Adenoma Folicular Benigno;0
+PAC_165;NOD_165;60;2;4;1.2;3;1;1;1;2;1;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_166;NOD_166;59;1;4;2.5;2;2;2;1;2;3;1;0;5;0;0;Tireoidite de Hashimoto / Nódulo Hipoecoico Benigno;2
+PAC_167;NOD_167;63;1;3;3.5;1;1;1;1;2;1;0;0;1;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_168;NOD_168;72;2;3;3.4;1;2;1;1;1;1;0;0;1;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_169;NOD_169;63;2;3;3.5;3;1;1;1;1;1;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_170;NOD_170;58;1;4;4.2;2;2;1;1;2;2;0;0;4;0;0;Adenoma Folicular Benigno;0
+PAC_171;NOD_171;78;1;4;4.4;2;2;1;1;1;2;0;0;4;0;0;Adenoma Folicular Benigno;0
+PAC_172;NOD_172;49;1;3;1.6;3;1;1;1;1;1;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_173;NOD_173;52;1;3;1.5;2;1;1;1;1;3;0;0;3;0;0;Adenoma Folicular Benigno;1
+PAC_174;NOD_174;34;1;3;3.6;1;1;1;1;1;1;0;0;1;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_175;NOD_175;74;2;3;4.5;2;1;1;1;1;3;0;0;3;0;0;Adenoma Folicular Benigno;1
+PAC_176;NOD_176;51;1;4;3.3;3;1;1;1;1;1;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_177;NOD_177;71;1;4;1.8;2;1;1;1;1;3;0;0;3;0;0;Adenoma Folicular Benigno;1
+PAC_178;NOD_178;62;1;4;3.6;3;1;1;1;1;1;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_179;NOD_179;63;2;3;2.6;2;3;2;2;2;2;0;0;5;0;0;Tireoidite de Hashimoto / Nódulo Hipoecoico Benigno;0
+PAC_180;NOD_180;55;1;3;2.7;1;1;1;1;1;2;0;0;1;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_181;NOD_181;44;1;3;2.9;2;2;1;1;1;2;0;0;4;0;0;Bócio Coloide / Nódulo Hiperplásico;0
+PAC_182;NOD_182;73;2;3;3.6;2;1;1;1;1;2;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_183;NOD_183;38;1;3;1.9;2;3;2;1;2;2;1;0;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_184;NOD_184;47;1;3;1.8;2;3;3;1;2;2;1;0;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_185;NOD_185;46;1;4;2.5;2;1;1;1;1;1;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_186;NOD_186;51;1;4;3.8;2;2;1;1;2;2;0;0;4;0;0;Adenoma Folicular Benigno;0
+PAC_187;NOD_187;50;1;3;1.8;2;2;2;2;2;3;1;1;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_188;NOD_188;57;1;3;2.3;2;1;1;1;2;3;0;0;3;0;0;Adenoma Folicular Benigno;1
+PAC_189;NOD_189;76;1;4;3.0;3;2;1;1;2;3;0;0;3;0;0;Adenoma Folicular Benigno;0
+PAC_190;NOD_190;40;1;3;2.4;2;2;1;1;99;2;0;0;4;0;0;Bócio Coloide / Nódulo Hiperplásico;0
+PAC_191;NOD_191;55;2;4;1.5;2;2;1;1;99;1;0;0;4;0;0;Bócio Coloide / Nódulo Hiperplásico;0
+PAC_192;NOD_192;47;2;4;2.0;2;2;2;1;2;2;1;0;5;1;1;Carcinoma Papilífero Clássico;0
+PAC_193;NOD_193;64;1;3;3.2;2;3;3;2;2;3;0;0;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_194;NOD_194;54;1;4;4.0;2;2;1;1;2;3;1;0;5;0;0;Adenoma Folicular Benigno;0
+PAC_195;NOD_195;65;1;3;3.0;2;1;1;1;2;1;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_196;NOD_196;63;2;4;1.2;3;2;1;1;1;1;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_197;NOD_197;44;1;4;3.8;2;2;2;1;2;2;0;0;4;0;0;Adenoma Folicular Benigno;0
+PAC_198;NOD_198;57;1;3;1.8;2;2;2;2;2;3;0;1;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_199;NOD_199;52;1;4;2.7;2;2;2;2;2;2;0;0;5;1;1;Carcinoma Papilífero Clássico;0
+PAC_200;NOD_200;42;2;4;1.8;2;2;3;1;2;3;1;0;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_201;NOD_201;22;1;4;3.3;2;2;1;1;2;3;0;0;4;0;0;Adenoma Folicular Benigno;0
+PAC_202;NOD_202;54;1;4;1.6;2;1;1;1;1;1;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_203;NOD_203;42;1;3;1.2;1;1;1;1;2;1;0;0;1;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_204;NOD_204;65;1;4;1.5;2;2;2;1;2;2;1;0;5;1;1;Carcinoma Papilífero Clássico;0
+PAC_205;NOD_205;62;2;4;2.6;2;2;1;1;1;3;0;0;4;0;0;Adenoma Folicular Benigno;0
+PAC_206;NOD_206;50;1;4;3.1;3;2;1;1;99;2;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;0
+PAC_207;NOD_207;59;1;3;1.3;3;1;1;1;1;1;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_208;NOD_208;66;1;3;2.6;2;1;2;1;2;2;0;0;4;0;0;Adenoma Folicular Benigno;0
+PAC_209;NOD_209;60;2;3;2.8;1;1;1;1;2;1;0;0;1;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_210;NOD_210;39;1;3;3.1;3;1;1;1;1;1;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_211;NOD_211;60;1;4;1.5;2;1;1;1;1;3;0;0;3;0;0;Adenoma Folicular Benigno;1
+PAC_212;NOD_212;45;1;4;1.5;3;2;1;1;1;3;0;0;3;0;0;Adenoma Folicular Benigno;1
+PAC_213;NOD_213;60;2;3;1.9;2;1;1;1;2;2;0;0;3;0;0;Adenoma Folicular Benigno;0
+PAC_214;NOD_214;59;1;4;2.9;3;1;1;1;99;2;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_215;NOD_215;32;1;3;1.7;2;2;1;1;1;2;1;0;5;1;1;Carcinoma Folicular;0
+PAC_216;NOD_216;42;1;3;2.9;3;2;1;1;1;2;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_217;NOD_217;46;2;4;1.9;3;2;1;1;1;2;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;0
+PAC_218;NOD_218;62;2;4;2.5;2;1;1;1;2;3;0;0;3;0;0;Adenoma Folicular Benigno;0
+PAC_219;NOD_219;31;1;4;3.8;3;2;1;1;2;3;0;0;3;0;0;Adenoma Folicular Benigno;0
+PAC_220;NOD_220;43;1;4;2.2;2;2;3;2;2;2;1;0;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_221;NOD_221;55;1;4;3.0;3;2;1;1;1;3;0;0;3;0;0;Adenoma Folicular Benigno;0
+PAC_222;NOD_222;42;1;4;1.5;2;1;1;1;1;3;1;0;4;0;0;Adenoma Folicular Benigno;1
+PAC_223;NOD_223;43;2;3;1.8;3;2;1;1;2;2;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;0
+PAC_224;NOD_224;64;1;3;3.2;3;2;1;1;1;2;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_225;NOD_225;44;1;3;1.8;3;1;1;1;99;1;0;0;2;1;1;Carcinoma Papilífero Variante Folicular;1
+PAC_226;NOD_226;61;2;3;2.5;2;1;1;1;1;1;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_227;NOD_227;61;1;3;3.2;2;2;2;2;2;3;1;1;5;0;0;Tireoidite de Hashimoto / Nódulo Hipoecoico Benigno;2
+PAC_228;NOD_228;34;1;3;3.2;3;1;1;1;1;1;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_229;NOD_229;28;1;4;1.7;2;2;2;2;2;3;1;1;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_230;NOD_230;72;2;3;3.1;2;1;1;1;1;3;0;0;3;0;0;Adenoma Folicular Benigno;1
+PAC_231;NOD_231;41;2;3;2.8;2;3;3;1;2;3;1;0;5;0;0;Tireoidite de Hashimoto / Nódulo Hipoecoico Benigno;2
+PAC_232;NOD_232;50;1;4;4.3;2;2;1;1;1;3;0;0;4;0;0;Adenoma Folicular Benigno;0
+PAC_233;NOD_233;51;1;3;4.1;2;1;1;1;2;3;0;0;3;0;0;Adenoma Folicular Benigno;0
+PAC_234;NOD_234;49;2;3;4.0;2;1;1;1;2;3;0;0;3;0;1;NIFTP (Neoplasia Folicular Não-Invasiva);0
+PAC_235;NOD_235;44;1;4;2.6;1;2;1;1;1;2;0;0;1;0;0;Bócio Coloide / Nódulo Hiperplásico;0
+PAC_236;NOD_236;54;1;3;3.3;2;2;1;1;2;3;0;0;4;0;1;NIFTP (Neoplasia Folicular Não-Invasiva);0
+PAC_237;NOD_237;48;1;4;1.5;2;1;1;1;1;1;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_238;NOD_238;54;1;3;1.6;3;1;1;1;1;1;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_239;NOD_239;22;1;3;4.2;2;1;1;1;2;3;0;0;3;0;0;Adenoma Folicular Benigno;0
+PAC_240;NOD_240;53;1;3;3.0;3;1;1;1;1;1;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_241;NOD_241;57;2;4;2.8;2;3;2;2;2;3;0;0;5;1;1;Carcinoma Papilífero Clássico;0
+PAC_242;NOD_242;48;2;4;3.2;2;2;2;1;2;2;1;0;5;1;1;Carcinoma Papilífero Clássico;0
+PAC_243;NOD_243;64;2;3;2.3;2;2;2;1;2;3;0;0;4;1;1;Carcinoma Papilífero Clássico;2
+PAC_244;NOD_244;49;2;4;3.2;1;2;1;1;2;2;0;0;1;1;1;Carcinoma Papilífero Variante Folicular;0
+PAC_245;NOD_245;51;1;3;3.7;3;2;1;1;1;1;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_246;NOD_246;48;1;3;2.1;2;3;3;2;2;3;1;0;5;0;0;Tireoidite de Hashimoto / Nódulo Hipoecoico Benigno;2
+PAC_247;NOD_247;50;1;4;3.6;2;2;1;1;2;3;0;0;4;0;0;Adenoma Folicular Benigno;0
+PAC_248;NOD_248;43;1;4;2.2;2;2;2;1;2;2;1;0;5;0;0;Tireoidite de Hashimoto / Nódulo Hipoecoico Benigno;0
+PAC_249;NOD_249;34;2;4;1.0;2;2;3;2;2;3;0;0;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_250;NOD_250;69;1;4;1.4;2;2;3;1;2;3;0;1;4;1;1;Carcinoma Papilífero Clássico;0
+PAC_251;NOD_251;22;1;3;3.8;3;1;1;1;2;1;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_252;NOD_252;58;1;4;1.3;1;1;1;1;1;1;0;0;1;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_253;NOD_253;35;1;4;2.3;2;2;2;2;2;2;1;0;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_254;NOD_254;47;1;3;2.5;3;1;1;1;2;1;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_255;NOD_255;62;1;4;3.6;1;2;1;1;1;2;0;0;1;0;0;Bócio Coloide / Nódulo Hiperplásico;0
+PAC_256;NOD_256;47;1;4;3.0;2;2;1;1;2;3;0;0;4;0;0;Adenoma Folicular Benigno;0
+PAC_257;NOD_257;42;1;3;1.0;2;2;3;1;2;3;1;0;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_258;NOD_258;22;1;4;4.3;2;2;1;1;2;2;1;0;5;0;0;Adenoma Folicular Benigno;0
+PAC_259;NOD_259;62;1;4;1.7;2;1;2;1;2;3;0;0;4;0;0;Adenoma Folicular Benigno;0
+PAC_260;NOD_260;41;1;4;2.0;1;2;1;1;1;1;0;0;1;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_261;NOD_261;45;2;3;2.7;2;2;1;1;2;3;0;0;4;0;0;Adenoma Folicular Benigno;0
+PAC_262;NOD_262;27;1;4;2.9;2;3;2;2;2;2;1;0;5;1;1;Carcinoma Papilífero Clássico;0
+PAC_263;NOD_263;65;1;3;1.5;2;1;1;1;1;1;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_264;NOD_264;74;1;4;3.2;2;2;2;1;2;3;0;0;4;0;0;Adenoma Folicular Benigno;0
+PAC_265;NOD_265;78;1;4;1.0;2;3;3;2;2;3;1;0;5;0;0;Tireoidite de Hashimoto / Nódulo Hipoecoico Benigno;2
+PAC_266;NOD_266;68;1;4;3.5;3;2;1;1;2;3;0;0;3;1;1;Carcinoma Folicular;0
+PAC_267;NOD_267;55;1;4;4.0;2;2;1;1;2;3;0;0;4;1;1;Carcinoma Folicular;0
+PAC_268;NOD_268;73;1;4;1.5;2;1;1;1;1;2;0;0;3;0;0;Adenoma Folicular Benigno;0
+PAC_269;NOD_269;53;1;3;3.8;3;2;1;1;1;2;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_270;NOD_270;66;1;4;1.4;3;1;1;1;1;1;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_271;NOD_271;49;1;4;2.8;2;2;3;1;2;2;0;0;4;1;1;Carcinoma Papilífero Clássico;0
+PAC_272;NOD_272;59;1;3;2.1;2;3;3;1;2;2;1;0;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_273;NOD_273;38;1;4;1.5;2;2;3;2;2;3;1;0;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_274;NOD_274;47;1;4;1.8;2;2;3;2;2;3;1;0;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_275;NOD_275;50;1;4;2.9;2;2;1;1;2;3;0;0;4;0;0;Adenoma Folicular Benigno;0
+PAC_276;NOD_276;39;1;3;2.9;2;2;1;1;2;3;0;0;4;0;1;NIFTP (Neoplasia Folicular Não-Invasiva);0
+PAC_277;NOD_277;40;1;3;1.9;2;2;2;2;2;2;1;0;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_278;NOD_278;69;1;4;4.2;2;2;2;1;2;3;0;0;4;0;0;Adenoma Folicular Benigno;0
+PAC_279;NOD_279;65;1;4;3.9;3;1;1;1;1;2;0;0;2;0;0;Adenoma Folicular Benigno;1
+PAC_280;NOD_280;42;1;3;2.2;2;3;2;1;2;3;1;1;5;0;0;Tireoidite de Hashimoto / Nódulo Hipoecoico Benigno;2
+PAC_281;NOD_281;64;1;4;2.3;2;2;3;2;2;3;1;0;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_282;NOD_282;76;1;4;2.8;3;1;1;1;1;1;0;0;2;1;1;Carcinoma Papilífero Variante Folicular;1
+PAC_283;NOD_283;65;2;3;3.1;1;1;1;1;1;2;0;0;1;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_284;NOD_284;58;2;3;1.6;3;1;1;1;1;1;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_285;NOD_285;37;1;4;3.6;2;2;1;1;1;3;0;0;4;0;0;Adenoma Folicular Benigno;0
+PAC_286;NOD_286;56;1;4;3.3;3;1;1;1;1;1;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_287;NOD_287;53;1;4;3.3;2;1;1;1;1;3;0;0;3;0;1;NIFTP (Neoplasia Folicular Não-Invasiva);0
+PAC_288;NOD_288;61;1;4;3.0;2;1;2;1;2;2;0;0;4;0;0;Adenoma Folicular Benigno;0
+PAC_289;NOD_289;71;1;4;3.6;1;1;1;1;1;1;0;0;1;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_290;NOD_290;68;2;4;2.4;2;1;1;1;1;2;1;0;4;0;0;Adenoma Folicular Benigno;0
+PAC_291;NOD_291;56;1;3;1.6;1;1;1;1;1;2;0;0;1;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_292;NOD_292;52;1;3;3.3;2;1;1;1;99;1;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_293;NOD_293;46;1;4;2.8;2;3;2;2;2;3;1;0;5;0;0;Tireoidite de Hashimoto / Nódulo Hipoecoico Benigno;2
+PAC_294;NOD_294;48;1;3;3.5;3;1;1;1;2;1;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_295;NOD_295;59;1;4;3.8;1;1;1;1;1;1;0;0;1;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_296;NOD_296;27;2;4;1.5;2;2;1;1;2;3;0;0;4;0;1;NIFTP (Neoplasia Folicular Não-Invasiva);0
+PAC_297;NOD_297;70;1;3;1.2;2;3;2;2;2;3;1;0;5;0;0;Tireoidite de Hashimoto / Nódulo Hipoecoico Benigno;2
+PAC_298;NOD_298;48;1;4;2.2;1;1;1;1;1;1;0;0;1;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_299;NOD_299;45;1;4;4.3;2;1;1;1;2;3;0;0;3;0;0;Adenoma Folicular Benigno;0
+PAC_300;NOD_300;62;1;3;3.3;3;1;1;1;1;2;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_301;NOD_301;58;1;3;3.2;2;1;1;1;1;1;0;0;3;1;1;Carcinoma Papilífero Variante Folicular;1
+PAC_302;NOD_302;66;1;3;2.4;2;2;1;1;1;3;0;0;4;0;0;Adenoma Folicular Benigno;1
+PAC_303;NOD_303;45;1;3;4.0;2;1;1;1;2;3;1;0;4;0;0;Adenoma Folicular Benigno;2
+PAC_304;NOD_304;68;1;3;1.7;2;1;2;1;1;2;0;0;4;0;0;Adenoma Folicular Benigno;1
+PAC_305;NOD_305;45;1;3;3.3;2;1;2;1;1;3;0;0;4;0;1;NIFTP (Neoplasia Folicular Não-Invasiva);1
+PAC_306;NOD_306;55;1;4;2.9;2;3;2;1;2;3;1;0;5;0;0;Tireoidite de Hashimoto / Nódulo Hipoecoico Benigno;0
+PAC_307;NOD_307;40;1;3;2.4;2;2;1;1;1;2;0;0;4;0;0;Adenoma Folicular Benigno;0
+PAC_308;NOD_308;37;1;4;2.1;2;1;1;1;1;1;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_309;NOD_309;44;1;3;1.2;2;3;2;2;2;3;1;1;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_310;NOD_310;62;1;3;1.6;3;1;1;1;1;1;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_311;NOD_311;55;1;3;2.3;2;1;2;1;2;3;0;0;4;0;0;Adenoma Folicular Benigno;2
+PAC_312;NOD_312;60;1;3;3.4;3;1;1;1;1;1;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_313;NOD_313;53;1;4;3.4;1;1;1;1;1;2;0;0;1;1;1;Carcinoma Papilífero Variante Folicular;0
+PAC_314;NOD_314;59;1;4;2.6;2;2;2;1;2;2;0;0;4;1;1;Carcinoma Papilífero Clássico;0
+PAC_315;NOD_315;52;1;3;2.5;2;2;3;1;2;2;1;0;5;0;0;Tireoidite de Hashimoto / Nódulo Hipoecoico Benigno;2
+PAC_316;NOD_316;64;1;4;1.8;2;2;1;1;2;3;0;0;4;0;0;Adenoma Folicular Benigno;0
+PAC_317;NOD_317;60;2;3;3.2;2;2;1;1;2;2;0;0;4;0;0;Adenoma Folicular Benigno;0
+PAC_318;NOD_318;61;1;3;2.6;3;1;1;1;1;2;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_319;NOD_319;46;1;3;1.3;1;2;1;1;1;2;0;0;1;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_320;NOD_320;57;1;3;1.6;3;2;1;1;1;1;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_321;NOD_321;50;1;4;3.3;2;1;1;1;2;2;1;0;4;1;1;Carcinoma Folicular;0
+PAC_322;NOD_322;42;1;4;1.8;3;2;1;1;1;3;0;0;3;0;1;NIFTP (Neoplasia Folicular Não-Invasiva);1
+PAC_323;NOD_323;62;1;4;4.4;2;2;1;1;1;2;0;0;4;0;0;Adenoma Folicular Benigno;0
+PAC_324;NOD_324;50;1;3;3.6;2;1;1;1;2;1;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_325;NOD_325;41;2;3;2.8;2;2;2;1;2;2;0;0;4;0;0;Tireoidite de Hashimoto / Nódulo Hipoecoico Benigno;0
+PAC_326;NOD_326;38;1;4;2.7;3;2;1;1;2;2;0;0;3;0;1;NIFTP (Neoplasia Folicular Não-Invasiva);0
+PAC_327;NOD_327;51;1;4;3.0;2;1;1;1;1;2;1;0;4;0;1;NIFTP (Neoplasia Folicular Não-Invasiva);0
+PAC_328;NOD_328;66;1;4;2.1;2;1;1;1;1;3;0;0;3;1;1;Carcinoma Folicular;1
+PAC_329;NOD_329;67;1;4;1.9;2;2;1;1;1;3;0;0;4;0;0;Adenoma Folicular Benigno;0
+PAC_330;NOD_330;65;1;4;2.3;3;1;1;1;1;1;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_331;NOD_331;38;1;3;1.8;3;2;1;1;1;1;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_332;NOD_332;56;2;3;1.9;2;2;3;1;2;2;1;0;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_333;NOD_333;53;1;4;2.2;3;1;1;1;2;1;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_334;NOD_334;45;1;3;2.6;2;2;1;1;2;1;0;0;4;0;0;Bócio Coloide / Nódulo Hiperplásico;0
+PAC_335;NOD_335;28;1;3;3.5;2;2;1;1;1;1;0;0;4;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_336;NOD_336;44;1;3;2.2;1;1;1;1;2;2;0;0;1;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_337;NOD_337;42;1;4;1.8;2;2;2;1;2;3;0;0;4;0;0;Tireoidite de Hashimoto / Nódulo Hipoecoico Benigno;0
+PAC_338;NOD_338;35;2;3;4.2;2;1;1;1;2;3;0;0;3;0;1;NIFTP (Neoplasia Folicular Não-Invasiva);0
+PAC_339;NOD_339;57;1;3;1.7;3;1;1;1;2;2;0;0;2;0;0;Adenoma Folicular Benigno;1
+PAC_340;NOD_340;76;1;3;2.5;3;2;1;1;1;1;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_341;NOD_341;78;1;4;1.6;2;1;1;1;2;3;0;0;3;0;0;Adenoma Folicular Benigno;0
+PAC_342;NOD_342;52;1;4;2.1;2;2;1;1;2;2;0;0;4;0;0;Adenoma Folicular Benigno;0
+PAC_343;NOD_343;60;2;4;2.0;3;1;1;1;1;1;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_344;NOD_344;51;1;4;1.8;2;2;1;1;1;2;0;0;4;0;1;NIFTP (Neoplasia Folicular Não-Invasiva);0
+PAC_345;NOD_345;39;1;3;2.6;2;1;1;1;99;1;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_346;NOD_346;74;1;4;3.2;2;1;1;1;1;3;0;0;3;0;0;Adenoma Folicular Benigno;0
+PAC_347;NOD_347;54;1;4;3.6;2;2;1;1;2;2;0;0;4;0;0;Adenoma Folicular Benigno;0
+PAC_348;NOD_348;29;1;3;2.9;3;1;1;1;2;1;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_349;NOD_349;41;1;4;1.4;3;1;1;1;1;1;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_350;NOD_350;47;1;3;1.9;2;1;1;1;1;3;0;0;3;1;1;Carcinoma Folicular;1
+PAC_351;NOD_351;67;2;4;2.7;3;1;1;1;1;2;0;0;2;0;1;NIFTP (Neoplasia Folicular Não-Invasiva);1
+PAC_352;NOD_352;54;1;4;2.1;2;3;3;2;2;2;1;0;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_353;NOD_353;42;1;3;3.4;2;2;1;1;2;3;0;0;4;1;1;Carcinoma Folicular;0
+PAC_354;NOD_354;47;1;4;3.0;2;1;1;1;2;1;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;0
+PAC_355;NOD_355;30;1;3;2.0;3;1;1;1;2;2;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_356;NOD_356;54;1;3;1.6;3;2;1;1;1;3;0;0;3;0;0;Adenoma Folicular Benigno;1
+PAC_357;NOD_357;38;2;3;3.5;3;2;1;1;2;2;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;0
+PAC_358;NOD_358;53;2;4;3.1;3;2;2;1;1;3;0;0;4;1;1;Carcinoma Folicular;0
+PAC_359;NOD_359;60;1;3;1.5;2;2;3;1;2;2;1;0;5;0;0;Tireoidite de Hashimoto / Nódulo Hipoecoico Benigno;2
+PAC_360;NOD_360;50;1;4;4.5;2;1;1;1;2;3;0;0;3;0;0;Adenoma Folicular Benigno;0
+PAC_361;NOD_361;45;1;4;3.3;3;2;1;1;1;1;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_362;NOD_362;54;1;4;2.7;2;1;1;1;2;2;0;0;3;0;0;Adenoma Folicular Benigno;0
+PAC_363;NOD_363;54;1;4;2.5;2;1;1;1;2;3;0;0;3;0;0;Adenoma Folicular Benigno;0
+PAC_364;NOD_364;64;1;4;2.8;2;2;1;1;2;3;0;0;4;0;0;Adenoma Folicular Benigno;0
+PAC_365;NOD_365;57;1;4;1.5;2;2;3;2;2;2;1;0;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_366;NOD_366;58;1;4;2.7;3;1;1;1;2;2;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;0
+PAC_367;NOD_367;43;2;4;1.9;2;2;2;2;2;3;1;0;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_368;NOD_368;47;1;4;2.8;2;2;2;2;2;3;1;0;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_369;NOD_369;58;1;3;2.6;2;1;1;1;1;1;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_370;NOD_370;50;1;3;3.2;2;1;1;1;1;1;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_371;NOD_371;46;1;3;1.3;3;1;1;1;1;2;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_372;NOD_372;36;1;3;1.4;3;1;1;1;99;1;0;0;2;1;1;Carcinoma Papilífero Variante Folicular;1
+PAC_373;NOD_373;54;1;3;2.9;3;2;1;1;1;1;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_374;NOD_374;35;1;4;1.9;2;1;2;1;2;3;0;0;4;0;0;Adenoma Folicular Benigno;0
+PAC_375;NOD_375;65;1;3;2.3;2;1;1;1;1;1;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_376;NOD_376;68;2;4;2.8;2;1;1;1;1;1;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_377;NOD_377;58;1;4;2.0;2;2;2;1;2;3;1;0;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_378;NOD_378;75;1;3;1.8;2;2;1;1;1;2;0;0;4;0;0;Bócio Coloide / Nódulo Hiperplásico;0
+PAC_379;NOD_379;72;1;4;2.8;2;3;2;2;2;2;1;0;5;1;1;Carcinoma Papilífero Clássico;0
+PAC_380;NOD_380;31;1;3;3.8;3;1;1;1;1;1;0;0;2;1;1;Carcinoma Papilífero Variante Folicular;1
+PAC_381;NOD_381;45;2;3;2.9;2;1;1;1;1;1;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_382;NOD_382;37;1;4;3.2;2;2;1;1;1;3;0;0;4;0;0;Adenoma Folicular Benigno;0
+PAC_383;NOD_383;68;1;4;3.7;2;1;1;1;1;3;0;0;3;0;0;Adenoma Folicular Benigno;0
+PAC_384;NOD_384;55;1;3;2.0;2;3;2;2;2;3;0;0;5;0;0;Tireoidite de Hashimoto / Nódulo Hipoecoico Benigno;2
+PAC_385;NOD_385;25;1;4;3.1;2;1;2;1;2;3;0;0;4;1;1;Carcinoma Folicular;0
+PAC_386;NOD_386;66;1;3;1.6;2;2;2;1;2;3;1;0;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_387;NOD_387;58;1;4;3.2;3;1;1;1;1;2;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_388;NOD_388;42;2;3;2.0;2;1;1;1;1;2;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_389;NOD_389;52;1;4;0.9;2;2;2;2;2;2;0;0;5;0;0;Tireoidite de Hashimoto / Nódulo Hipoecoico Benigno;0
+PAC_390;NOD_390;52;2;3;1.0;2;2;2;2;2;2;1;0;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_391;NOD_391;33;1;3;2.9;2;2;2;1;2;2;1;0;5;1;1;Carcinoma Papilífero Clássico;0
+PAC_392;NOD_392;35;1;3;2.6;2;1;1;1;1;2;0;0;3;0;1;NIFTP (Neoplasia Folicular Não-Invasiva);1
+PAC_393;NOD_393;68;2;4;3.5;1;2;1;1;1;1;0;0;1;0;0;Bócio Coloide / Nódulo Hiperplásico;0
+PAC_394;NOD_394;43;1;3;1.2;2;2;3;2;2;2;1;1;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_395;NOD_395;55;1;3;3.0;3;1;1;1;1;1;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_396;NOD_396;53;1;3;2.9;2;3;2;2;2;3;1;1;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_397;NOD_397;56;2;4;2.6;2;2;3;1;2;2;1;0;5;1;1;Carcinoma Papilífero Clássico;0
+PAC_398;NOD_398;43;1;4;2.0;2;1;1;1;2;3;0;0;3;0;1;NIFTP (Neoplasia Folicular Não-Invasiva);0
+PAC_399;NOD_399;50;2;4;2.0;2;3;2;1;2;2;1;0;5;1;1;Carcinoma Papilífero Clássico;0
+PAC_400;NOD_400;60;1;4;1.7;2;2;3;2;2;3;0;1;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_401;NOD_401;50;2;3;1.3;3;1;1;1;1;1;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_402;NOD_402;53;1;3;1.9;2;2;3;2;2;3;1;0;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_403;NOD_403;41;1;3;2.3;3;2;1;1;1;3;0;0;3;0;0;Adenoma Folicular Benigno;1
+PAC_404;NOD_404;56;1;3;2.2;2;3;2;2;2;3;1;1;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_405;NOD_405;56;1;4;1.8;2;1;1;1;1;2;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;0
+PAC_406;NOD_406;59;1;4;2.6;2;2;2;2;2;2;1;0;5;1;1;Carcinoma Papilífero Clássico;0
+PAC_407;NOD_407;63;1;4;3.5;3;1;1;1;1;1;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_408;NOD_408;58;1;3;2.7;3;2;1;1;1;2;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_409;NOD_409;47;1;3;3.1;2;2;3;1;2;3;1;0;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_410;NOD_410;62;1;3;2.3;2;1;1;1;1;2;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_411;NOD_411;66;1;4;2.1;3;1;1;1;1;2;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_412;NOD_412;53;1;3;1.6;2;2;3;1;2;3;0;0;4;1;1;Carcinoma Papilífero Clássico;2
+PAC_413;NOD_413;49;1;3;2.0;2;2;3;2;2;2;1;1;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_414;NOD_414;38;1;4;4.1;2;1;1;1;2;2;0;0;3;0;1;NIFTP (Neoplasia Folicular Não-Invasiva);0
+PAC_415;NOD_415;40;1;3;3.1;2;1;1;1;1;3;1;0;4;0;0;Adenoma Folicular Benigno;1
+PAC_416;NOD_416;57;1;4;2.0;3;1;1;1;1;3;0;0;2;0;1;NIFTP (Neoplasia Folicular Não-Invasiva);1
+PAC_417;NOD_417;69;1;3;2.4;3;2;1;1;1;2;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_418;NOD_418;68;1;4;2.9;3;2;1;1;1;1;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_419;NOD_419;52;1;4;3.2;2;2;1;1;2;2;0;0;4;0;0;Adenoma Folicular Benigno;0
+PAC_420;NOD_420;54;1;3;2.1;2;2;2;1;2;3;1;0;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_421;NOD_421;54;1;4;1.4;2;2;3;1;2;2;1;0;5;0;0;Tireoidite de Hashimoto / Nódulo Hipoecoico Benigno;0
+PAC_422;NOD_422;35;1;4;2.2;2;2;2;1;2;2;1;0;5;1;1;Carcinoma Papilífero Clássico;0
+PAC_423;NOD_423;54;1;3;1.5;3;1;1;1;1;1;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_424;NOD_424;50;1;4;2.1;2;2;1;1;1;3;0;0;4;0;0;Adenoma Folicular Benigno;0
+PAC_425;NOD_425;30;2;3;2.3;3;2;1;1;2;2;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;0
+PAC_426;NOD_426;57;1;4;2.5;2;2;1;1;1;2;0;0;4;0;0;Adenoma Folicular Benigno;0
+PAC_427;NOD_427;47;1;3;3.5;2;2;1;1;1;3;0;0;4;0;0;Adenoma Folicular Benigno;0
+PAC_428;NOD_428;80;1;4;2.3;2;2;3;2;2;3;1;0;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_429;NOD_429;35;1;3;2.2;3;2;1;1;99;1;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_430;NOD_430;37;2;3;2.3;3;1;1;1;1;1;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_431;NOD_431;33;1;3;1.7;3;1;1;1;99;1;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_432;NOD_432;64;1;4;1.5;2;3;3;1;2;2;1;0;5;1;1;Carcinoma Papilífero Clássico;0
+PAC_433;NOD_433;56;1;4;3.7;2;2;1;1;1;3;0;0;4;0;0;Adenoma Folicular Benigno;0
+PAC_434;NOD_434;54;1;3;3.3;1;1;1;1;2;2;0;0;1;0;0;Bócio Coloide / Nódulo Hiperplásico;0
+PAC_435;NOD_435;41;1;3;2.1;1;1;1;1;1;1;0;0;1;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_436;NOD_436;59;1;3;3.9;2;1;1;1;2;3;0;0;3;0;0;Adenoma Folicular Benigno;0
+PAC_437;NOD_437;49;1;4;1.9;3;2;1;1;1;2;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;0
+PAC_438;NOD_438;62;1;3;2.3;2;2;3;1;2;2;1;0;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_439;NOD_439;48;1;3;4.0;2;2;1;1;2;3;0;0;4;0;0;Adenoma Folicular Benigno;0
+PAC_440;NOD_440;71;1;4;2.2;3;2;1;1;1;1;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_441;NOD_441;47;1;3;2.9;3;2;1;1;1;1;0;0;3;1;1;Carcinoma Papilífero Variante Folicular;1
+PAC_442;NOD_442;62;2;4;2.2;2;2;3;2;2;3;1;0;5;0;0;Tireoidite de Hashimoto / Nódulo Hipoecoico Benigno;2
+PAC_443;NOD_443;49;1;3;1.5;3;1;1;1;1;1;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_444;NOD_444;41;1;4;1.5;3;1;1;1;1;2;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_445;NOD_445;64;1;3;1.7;2;3;3;1;2;3;0;0;5;0;0;Tireoidite de Hashimoto / Nódulo Hipoecoico Benigno;2
+PAC_446;NOD_446;48;1;3;2.8;2;3;2;1;2;3;0;0;5;0;0;Tireoidite de Hashimoto / Nódulo Hipoecoico Benigno;0
+PAC_447;NOD_447;32;1;4;1.9;2;2;3;1;2;3;1;1;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_448;NOD_448;48;1;3;1.8;2;2;3;2;2;3;1;0;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_449;NOD_449;44;1;3;3.3;2;1;1;1;1;2;0;0;3;1;1;Carcinoma Papilífero Variante Folicular;1
+PAC_450;NOD_450;22;2;3;1.3;2;1;1;1;1;1;0;0;3;1;1;Carcinoma Papilífero Variante Folicular;1
+PAC_451;NOD_451;50;2;3;1.8;2;3;3;2;2;3;1;0;5;0;0;Tireoidite de Hashimoto / Nódulo Hipoecoico Benigno;2
+PAC_452;NOD_452;47;1;3;3.0;2;1;2;1;1;2;0;0;4;0;0;Adenoma Folicular Benigno;1
+PAC_453;NOD_453;73;1;4;1.5;2;1;1;1;2;2;1;0;4;0;0;Adenoma Folicular Benigno;0
+PAC_454;NOD_454;61;1;4;2.1;2;2;3;2;2;3;1;0;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_455;NOD_455;50;1;4;2.4;3;2;1;1;99;1;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_456;NOD_456;55;1;4;3.7;2;1;1;1;2;2;0;0;3;0;0;Adenoma Folicular Benigno;0
+PAC_457;NOD_457;66;1;3;1.7;3;2;1;1;1;1;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_458;NOD_458;70;1;3;4.0;2;1;1;1;1;2;0;0;3;0;0;Adenoma Folicular Benigno;1
+PAC_459;NOD_459;67;1;3;1.4;1;1;1;1;1;2;0;0;1;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_460;NOD_460;59;1;3;2.7;3;1;1;1;2;2;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_461;NOD_461;52;1;4;2.5;1;2;1;1;1;1;0;0;1;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_462;NOD_462;53;1;4;2.9;3;2;1;1;2;3;0;0;3;0;0;Adenoma Folicular Benigno;0
+PAC_463;NOD_463;45;1;3;1.7;3;2;1;1;1;2;0;0;3;1;1;Carcinoma Folicular;1
+PAC_464;NOD_464;49;1;3;4.3;2;2;1;1;1;2;0;0;4;0;0;Adenoma Folicular Benigno;0
+PAC_465;NOD_465;75;1;3;1.8;2;3;3;2;2;3;0;0;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_466;NOD_466;79;1;3;3.8;2;2;1;1;1;1;0;0;4;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_467;NOD_467;50;1;3;3.3;2;2;1;1;1;1;0;0;4;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_468;NOD_468;70;1;4;0.9;2;2;2;2;2;3;1;0;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_469;NOD_469;71;2;3;2.2;2;1;1;1;99;1;0;0;3;1;1;Carcinoma Papilífero Variante Folicular;1
+PAC_470;NOD_470;59;2;3;1.5;2;3;3;2;2;2;1;0;5;0;0;Tireoidite de Hashimoto / Nódulo Hipoecoico Benigno;2
+PAC_471;NOD_471;33;1;3;2.0;2;1;1;1;1;2;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_472;NOD_472;37;1;4;2.2;2;2;3;2;2;3;0;0;5;0;0;Tireoidite de Hashimoto / Nódulo Hipoecoico Benigno;2
+PAC_473;NOD_473;42;1;3;3.4;3;1;1;1;1;1;0;0;2;1;1;Carcinoma Papilífero Variante Folicular;1
+PAC_474;NOD_474;60;1;3;1.4;2;3;3;1;2;2;0;0;5;1;1;Carcinoma Papilífero Clássico;0
+PAC_475;NOD_475;44;1;4;2.7;3;2;1;1;1;2;0;0;3;0;0;Adenoma Folicular Benigno;0
+PAC_476;NOD_476;37;1;4;2.9;2;2;3;1;2;2;1;0;5;1;1;Carcinoma Papilífero Clássico;0
+PAC_477;NOD_477;64;1;4;2.0;2;1;1;1;2;2;0;0;3;1;1;Carcinoma Papilífero Variante Folicular;0
+PAC_478;NOD_478;61;1;4;3.5;3;1;1;1;2;2;0;0;2;0;0;Adenoma Folicular Benigno;0
+PAC_479;NOD_479;54;1;4;2.4;2;2;2;2;2;2;0;0;5;1;1;Carcinoma Papilífero Clássico;0
+PAC_480;NOD_480;63;1;3;2.9;3;2;1;1;1;3;0;0;3;1;1;Carcinoma Folicular;1
+PAC_481;NOD_481;51;1;3;3.8;2;1;2;1;1;3;0;0;4;0;0;Adenoma Folicular Benigno;1
+PAC_482;NOD_482;45;1;4;2.8;2;1;1;1;1;3;0;0;3;0;0;Adenoma Folicular Benigno;1
+PAC_483;NOD_483;39;2;4;3.7;2;2;1;1;1;3;0;0;4;0;0;Adenoma Folicular Benigno;0
+PAC_484;NOD_484;49;1;4;4.4;2;2;2;1;2;2;0;0;4;0;0;Adenoma Folicular Benigno;0
+PAC_485;NOD_485;71;1;3;4.5;2;1;1;1;1;2;0;0;3;1;1;Carcinoma Folicular;1
+PAC_486;NOD_486;65;1;4;2.4;2;3;2;1;2;2;1;0;5;1;1;Carcinoma Papilífero Clássico;0
+PAC_487;NOD_487;39;1;3;3.6;2;1;1;1;1;2;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_488;NOD_488;22;1;4;2.1;3;1;1;1;1;1;0;0;2;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_489;NOD_489;53;1;4;2.9;2;2;3;1;2;3;1;0;5;1;1;Carcinoma Papilífero Clássico;2
+PAC_490;NOD_490;46;1;3;2.9;2;2;2;1;2;3;1;1;5;0;0;Tireoidite de Hashimoto / Nódulo Hipoecoico Benigno;2
+PAC_491;NOD_491;28;1;3;3.1;2;2;1;1;1;2;0;0;4;0;0;Adenoma Folicular Benigno;0
+PAC_492;NOD_492;42;1;3;1.6;2;2;1;1;1;3;0;0;4;0;0;Adenoma Folicular Benigno;1
+PAC_493;NOD_493;66;1;4;3.1;2;1;1;1;1;1;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_494;NOD_494;74;2;3;3.7;1;1;1;1;2;1;0;0;1;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_495;NOD_495;62;1;4;1.7;3;1;1;1;1;3;0;0;2;0;0;Adenoma Folicular Benigno;1
+PAC_496;NOD_496;58;1;3;3.1;2;1;1;1;99;1;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_497;NOD_497;62;1;4;1.9;2;1;1;1;2;3;0;0;3;0;0;Adenoma Folicular Benigno;0
+PAC_498;NOD_498;52;1;3;3.8;2;1;1;1;1;1;0;0;3;0;0;Bócio Coloide / Nódulo Hiperplásico;1
+PAC_499;NOD_499;60;1;4;1.3;2;2;3;2;2;2;0;0;5;0;0;Tireoidite de Hashimoto / Nódulo Hipoecoico Benigno;0
+PAC_500;NOD_500;55;1;3;1.1;2;3;2;1;2;3;0;0;5;0;0;Tireoidite de Hashimoto / Nódulo Hipoecoico Benigno;2

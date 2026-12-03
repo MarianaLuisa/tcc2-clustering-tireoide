@@ -23,7 +23,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from scipy.cluster.hierarchy import dendrogram, linkage
 from scipy.spatial.distance import squareform
-from sklearn.metrics import silhouette_score
+from sklearn.metrics import silhouette_score, silhouette_samples
 from sklearn.manifold import MDS
 from sklearn.decomposition import PCA
 from sklearn.preprocessing import StandardScaler
@@ -38,7 +38,9 @@ plt.rcParams['axes.edgecolor'] = '#cccccc'
 plt.rcParams['axes.linewidth'] = 0.8
 
 # Diretório base de resultados
-DIR_RESULTADOS = "resultados"
+DIR_SCRIPT = os.path.dirname(os.path.abspath(__file__))
+DIR_PROJETO = os.path.dirname(DIR_SCRIPT)
+DIR_RESULTADOS = os.path.join(DIR_PROJETO, "03_Resultados", "kmedoids_e_figuras")
 os.makedirs(DIR_RESULTADOS, exist_ok=True)
 
 # 1. CARGA E SEPARAÇÃO DAS VARIÁVEIS
@@ -68,9 +70,9 @@ def carregar_e_preparar_dados(caminho_csv):
         'usg_halo_nodulo',
         'usg_fluxo_nodulo',
         'usg_microcalcificacoes',
-        'usg_linfonodos',
-        'usg_acr_nodulo'
+        'usg_linfonodos'
     ]
+    # usg_acr_nodulo é calculado pelos 5 descritores acima e fica fora da distância para evitar peso duplicado.
     
     # Variáveis externas de validação clínica (NÃO entram no clustering)
     colunas_desfecho = ['cancer_de_tireoide', 'diagnostico_definitivo']
@@ -252,11 +254,12 @@ def visualizar_clusters(df_original, df_features, dist_matrix, labels, medoid_in
     plt.close()
     print(f"    Projeção PCA 2D salva em: {os.path.join(dir_saida, nome_pca)}")
     
-    # --- 6.2 Projeção MDS complementar ---
+    # --- 6.2 Projeção MDS sobre Matriz de Gower (fiel aos dados mistos) ---
     mds = MDS(n_components=2, dissimilarity='precomputed', random_state=42, max_iter=300)
     coords_mds = mds.fit_transform(dist_matrix)
     
     plt.figure(figsize=(8, 5.5), dpi=300)
+    plt.grid(True, linestyle=':', alpha=0.6)
     for i in range(len(nomes_clusters)):
         idx = (labels == i)
         plt.scatter(coords_mds[idx, 0], coords_mds[idx, 1], 
@@ -265,9 +268,20 @@ def visualizar_clusters(df_original, df_features, dist_matrix, labels, medoid_in
     medoids_mds = coords_mds[medoid_indices]
     plt.scatter(medoids_mds[:, 0], medoids_mds[:, 1],
                 color='gold', edgecolor='black', s=220, marker='*', linewidth=1.5,
-                label='Medoides (Casos Representativos)', zorder=10)
+                label='Medoides Centrais', zorder=10)
+    for idx_m, (x, y) in enumerate(medoids_mds):
+        medoid_id = df_original.iloc[medoid_indices[idx_m]]['id_nodulo']
+        plt.annotate(
+            f"{medoid_id} (C{idx_m+1})",
+            xy=(x, y),
+            xytext=(x + 0.04, y + 0.04),
+            fontsize=9.5,
+            fontweight='bold',
+            bbox=dict(boxstyle='round,pad=0.3', facecolor='white', edgecolor='gray', alpha=0.9),
+            arrowprops=dict(arrowstyle='-', color='gray', lw=0.8)
+        )
     
-    plt.title('Projeção Espacial 2D dos Nódulos (MDS com Distância de Gower)', fontsize=12, fontweight='bold', pad=10)
+    plt.title('Projeção Espacial 2D dos Nódulos (MDS sobre Matriz de Gower)', fontsize=12, fontweight='bold', pad=10)
     plt.xlabel('Dimensão 1 (MDS)', fontsize=10)
     plt.ylabel('Dimensão 2 (MDS)', fontsize=10)
     plt.legend(frameon=True, loc='best')
@@ -278,6 +292,32 @@ def visualizar_clusters(df_original, df_features, dist_matrix, labels, medoid_in
     plt.savefig(os.path.join(DIR_RESULTADOS, nome_mds))
     plt.close()
     print(f"    Projeção MDS 2D salva em: {os.path.join(dir_saida, nome_mds)}")
+
+    # --- 6.3 Gráfico de Silhueta por Objeto (dados reais do estudo) ---
+    sil_vals = silhouette_samples(dist_matrix, labels, metric='precomputed')
+    sil_media = silhouette_score(dist_matrix, labels, metric='precomputed')
+    fig, ax = plt.subplots(figsize=(7.5, 5), dpi=300)
+    y_lower = 10
+    for i in range(len(nomes_clusters)):
+        ith_vals = np.sort(sil_vals[labels == i])
+        size_i = ith_vals.shape[0]
+        y_upper = y_lower + size_i
+        ax.fill_betweenx(np.arange(y_lower, y_upper), 0, ith_vals, facecolor=cores[i % len(cores)], alpha=0.85)
+        ax.text(-0.04, y_lower + 0.5 * size_i, f"C{i+1} (n={size_i})", fontsize=9, fontweight='bold', va='center', ha='right')
+        y_lower = y_upper + 10
+    ax.axvline(x=sil_media, color='#c04500', linestyle='--', linewidth=1.5, label=f'Média = {sil_media:.4f}')
+    ax.set_title('Distribuição dos Coeficientes de Silhueta por Objeto (K-Medoids, k=3)', fontsize=11.5, fontweight='bold', pad=10)
+    ax.set_xlabel('Coeficiente de Silhueta s(i)', fontsize=10)
+    ax.set_ylabel('Nódulos agrupados por cluster', fontsize=10)
+    ax.set_xlim([-0.25, 0.75])
+    ax.set_yticks([])
+    ax.legend(loc='lower right', frameon=True)
+    plt.tight_layout()
+    nome_sil_obj = "silhouette_plot_kmedoids.png"
+    plt.savefig(os.path.join(dir_saida, nome_sil_obj))
+    plt.savefig(os.path.join(DIR_RESULTADOS, nome_sil_obj))
+    plt.close()
+    print(f"    Silhouette plot por objeto salvo em: {os.path.join(dir_saida, nome_sil_obj)}")
 
 # 7. CARACTERIZAÇÃO CLÍNICA DOS CLUSTERS E VALIDAÇÃO EXTERNA
 def caracterizar_clusters(df_original, labels, medoid_indices, dir_saida):
@@ -311,8 +351,9 @@ def caracterizar_clusters(df_original, labels, medoid_indices, dir_saida):
             'Pct_Microcalcificacoes (%)': round((sub['usg_microcalcificacoes'] == 1).mean() * 100, 1),
             'Pct_ACR_TR5_Alto_Risco (%)': round((sub['usg_acr_nodulo'] == 5).mean() * 100, 1),
             
-            # --- VALIDAÇÃO EXTERNA (VARIÁVEL DESFECHO HISTOPATOLÓGICO) ---
-            'Taxa_Cancer_Malignidade (%)': round((sub['cancer_de_tireoide'] == 1).mean() * 100, 1),
+            # --- VALIDAÇÃO EXTERNA (VARIÁVEL DESFECHO HISTOPATOLÓGICO SINTÉTICO) ---
+            'Malignidade_Sem_NIFTP (%)': round((sub['cancer_de_tireoide'] == 1).mean() * 100, 1),
+            'Neoplasia_Com_NIFTP (%)': round((sub['neoplasia_com_niftp'] == 1).mean() * 100, 1) if 'neoplasia_com_niftp' in sub.columns else round((sub['cancer_de_tireoide'] == 1).mean() * 100, 1),
         }
         resumo.append(info)
         
@@ -333,7 +374,7 @@ def caracterizar_clusters(df_original, labels, medoid_indices, dir_saida):
     colunas_exibir = [
         'Cluster', 'N_Nodulos', 'Proporcao (%)', 'Tamanho_Medio (cm)', 
         'Pct_Bethesda_IV (%)', 'Pct_Hipoecoico (%)', 'Pct_Microcalcificacoes (%)', 
-        'Taxa_Cancer_Malignidade (%)'
+        'Malignidade_Sem_NIFTP (%)', 'Neoplasia_Com_NIFTP (%)'
     ]
     print(df_resumo[colunas_exibir].to_string(index=False))
     print("="*85)
@@ -349,8 +390,12 @@ def caracterizar_clusters(df_original, labels, medoid_indices, dir_saida):
 # FLUXO PRINCIPAL
 def main():
     import sys
+    dir_projeto = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    caminho_padrao = os.path.join(dir_projeto, "01_Dados_e_Geracao", "nodulos_sinteticos_500.csv")
     if len(sys.argv) > 1:
         caminho_dados = sys.argv[1]
+    elif os.path.exists(caminho_padrao):
+        caminho_dados = caminho_padrao
     elif os.path.exists("nodulos_sinteticos_500.csv"):
         caminho_dados = "nodulos_sinteticos_500.csv"
     else:

@@ -10,7 +10,25 @@ Objetivo: Gerar instâncias de nódulos com citologia indeterminada (Bethesda II
 import numpy as np
 import pandas as pd
 
-def gerar_base_nodulos_sinteticos(n_amostras=200, random_state=42):
+def calcular_acr_tirads(conteudo, ecogenicidade, contorno, formato, microcalc):
+    """Calcula a categoria ACR TI-RADS (TR1-TR5) pela soma oficial de pontos (Tessler et al., 2017)."""
+    if conteudo == 1:  # Cístico ou espongiforme: 0 pontos (não soma outros domínios)
+        return 1
+    pontos = 2 if conteudo == 2 else 1  # 2=Sólido (2 pts), 3=Misto (1 pt)
+    pontos += {1: 1, 2: 2, 3: 3}[ecogenicidade]  # 1=Iso/Hiper, 2=Hipo, 3=Muito Hipo
+    pontos += 3 if formato == 2 else 0  # 2=Mais alto que largo
+    pontos += 2 if contorno in (2, 3) else 0  # 2=Irregular, 3=Espiculado
+    pontos += 3 if microcalc == 1 else 0  # Focos ecogênicos pontuais
+    if pontos < 2:
+        return 1
+    if pontos == 2:
+        return 2
+    if pontos == 3:
+        return 3
+    return 4 if pontos <= 6 else 5
+
+
+def gerar_base_nodulos_sinteticos(n_amostras=500, random_state=42):
     np.random.seed(random_state)
     
     # 1. Identificadores
@@ -37,7 +55,8 @@ def gerar_base_nodulos_sinteticos(n_amostras=200, random_state=42):
     microcalcificacoes = []
     linfonodos = []
     acr_tirads = []
-    cancer_desfecho = []
+    cancer_sem_niftp = []
+    neoplasia_com_niftp = []
     diagnosticos = []
     
     for perfil in perfis:
@@ -59,10 +78,11 @@ def gerar_base_nodulos_sinteticos(n_amostras=200, random_state=42):
             fluxo = np.random.choice([1, 2], p=[0.60, 0.40]) # Avascular ou periférico
             microcalc = 0 # Sem microcalcificações
             linfo = 0 # Linfonodos normais
-            tirads = np.random.choice([2, 3, 4], p=[0.20, 0.65, 0.15]) # TR2/TR3 predominante
+            tirads = calcular_acr_tirads(conteudo, ecogenicidade, contorno, formato, microcalc)
             
-            # Desfecho clínico real (Baixa malignidade: ~8%)
+            # Desfecho clínico sintético (Baixa malignidade: ~8%)
             ca = np.random.choice([0, 1], p=[0.92, 0.08])
+            ca_niftp = ca
             diag = "Bócio Coloide / Nódulo Hiperplásico" if ca == 0 else "Carcinoma Papilífero Variante Folicular"
             
         elif perfil == 2:
@@ -77,14 +97,16 @@ def gerar_base_nodulos_sinteticos(n_amostras=200, random_state=42):
             fluxo = np.random.choice([2, 3], p=[0.35, 0.65]) # Fluxo central/intranodular frequente
             microcalc = np.random.choice([0, 1], p=[0.90, 0.10])
             linfo = 0 # Raro acometimento linfonodal em lesões foliculares puras
-            tirads = np.random.choice([3, 4], p=[0.40, 0.60]) # TR3/TR4
+            tirads = calcular_acr_tirads(conteudo, ecogenicidade, contorno, formato, microcalc)
             
-            # Desfecho clínico real (Malignidade intermediária: ~25% a 30%)
-            ca = np.random.choice([0, 1], p=[0.72, 0.28])
-            if ca == 0:
+            # Desfecho sintético: NIFTP não é classificado como carcinoma maligno
+            ca_niftp = np.random.choice([0, 1], p=[0.72, 0.28])
+            if ca_niftp == 0:
                 diag = "Adenoma Folicular Benigno"
+                ca = 0
             else:
                 diag = np.random.choice(["Carcinoma Folicular", "NIFTP (Neoplasia Folicular Não-Invasiva)"])
+                ca = 0 if diag.startswith("NIFTP") else 1
                 
         else:
             # PERFIL 3: Alto Risco Ultrassonográfico (Suspeita Clássica de Malignidade)
@@ -98,13 +120,12 @@ def gerar_base_nodulos_sinteticos(n_amostras=200, random_state=42):
             fluxo = np.random.choice([2, 3], p=[0.40, 0.60]) # Misto / Central
             microcalc = np.random.choice([0, 1], p=[0.25, 0.75]) # Microcalcificações frequentes
             linfo = np.random.choice([0, 1], p=[0.75, 0.25]) # Pode haver linfonodo suspeito
-            tirads = np.random.choice([4, 5], p=[0.25, 0.75]) # TR5 predominante
+            tirads = calcular_acr_tirads(conteudo, ecogenicidade, contorno, formato, microcalc)
             
-            # Desfecho clínico real (Elevada taxa de malignidade: ~70%)
+            # Desfecho sintético (Elevada taxa de malignidade: ~70%)
             ca = np.random.choice([0, 1], p=[0.30, 0.70])
-            diag = "Carcinoma Papilífero Clássico" if ca == 0 else "Carcinoma Papilífero / Esclerosante"
-            if ca == 0:
-                diag = "Tireoidite de Hashimoto / Nódulo Hipoecoico Benigno"
+            ca_niftp = ca
+            diag = "Carcinoma Papilífero Clássico" if ca == 1 else "Tireoidite de Hashimoto / Nódulo Hipoecoico Benigno"
 
         tamanhos.append(tamanho)
         citologias.append(citologia)
@@ -117,7 +138,8 @@ def gerar_base_nodulos_sinteticos(n_amostras=200, random_state=42):
         microcalcificacoes.append(microcalc)
         linfonodos.append(linfo)
         acr_tirads.append(tirads)
-        cancer_desfecho.append(ca)
+        cancer_sem_niftp.append(ca)
+        neoplasia_com_niftp.append(ca_niftp)
         diagnosticos.append(diag)
         
     df = pd.DataFrame({
@@ -145,20 +167,23 @@ def gerar_base_nodulos_sinteticos(n_amostras=200, random_state=42):
         'usg_acr_nodulo': acr_tirads,         # 2=TR2, 3=TR3, 4=TR4, 5=TR5
         
         # Variáveis Externas de Desfecho / Validação (não usadas para gerar os clusters)
-        'cancer_de_tireoide': cancer_desfecho, # 0=Benigno, 1=Maligno
+        'cancer_de_tireoide': cancer_sem_niftp,   # 0=Benigno/NIFTP, 1=Maligno estrito
+        'neoplasia_com_niftp': neoplasia_com_niftp, # 0=Benigno, 1=Maligno ou NIFTP
         'diagnostico_definitivo': diagnosticos
     })
     
     return df
 
 if __name__ == "__main__":
-    import sys
+    import os, sys
     n_amostras = int(sys.argv[1]) if len(sys.argv) > 1 else 500
-    caminho_saida = f"nodulos_sinteticos_{n_amostras}.csv"
+    dir_atual = os.path.dirname(os.path.abspath(__file__))
+    caminho_saida = os.path.join(dir_atual, f"nodulos_sinteticos_{n_amostras}.csv")
     df = gerar_base_nodulos_sinteticos(n_amostras=n_amostras, random_state=42)
     df.to_csv(caminho_saida, sep=";", index=False, encoding="utf-8")
     print(f"-> Base sintética gerada com sucesso: {caminho_saida}")
     print(f"-> Total de nódulos: {len(df)}")
     print(f"-> Distribuição Bethesda: {df['citologia'].value_counts().to_dict()} (3=Bethesda III, 4=Bethesda IV)")
-    taxa_ca = df['cancer_de_tireoide'].mean() * 100
-    print(f"-> Taxa global de malignidade na validação externa: {taxa_ca:.1f}%")
+    print(f"-> Distribuição ACR TI-RADS calculada: {df['usg_acr_nodulo'].value_counts().sort_index().to_dict()}")
+    print(f"-> Malignidade estrita (sem NIFTP): {df['cancer_de_tireoide'].mean() * 100:.1f}%")
+    print(f"-> Neoplasia incluindo NIFTP: {df['neoplasia_com_niftp'].mean() * 100:.1f}%")

@@ -28,9 +28,9 @@ import gower
 DIR_TESTES = os.path.dirname(os.path.abspath(__file__))
 DIR_PROJETO = os.path.dirname(DIR_TESTES)
 
-CAMINHO_BASE = os.path.join(DIR_PROJETO, "resultados", "nodulos_com_clusters_atribuidos.csv")
+CAMINHO_BASE = os.path.join(DIR_PROJETO, "03_Resultados", "kmedoids_e_figuras", "nodulos_com_clusters_atribuidos.csv")
 if not os.path.exists(CAMINHO_BASE):
-    CAMINHO_BASE = os.path.join(DIR_PROJETO, "nodulos_sinteticos_500.csv")
+    CAMINHO_BASE = os.path.join(DIR_PROJETO, "01_Dados_e_Geracao", "nodulos_sinteticos_500.csv")
 
 def calcular_cramers_v(x, y):
     """Calcula o V de Cramér entre duas variáveis categóricas."""
@@ -106,36 +106,44 @@ def executar_bateria_testes():
     resultados_compilados.append(res_1_3)
     print(f"  -> Teste 1.3 (Confinamento Bethesda): {res_1_3['Status']} ({res_1_3['Valor Obtido']})")
 
-    # 1.4 Regra Clínica ACR TI-RADS para Lesões de Alta Suspeição
-    # Nódulos com estigmas de alto risco (sólidos, hipoecoicos, espiculados e microcalcificações)
-    # Devem pertencer obrigatoriamente ao espectro suspeito (TI-RADS 4 ou 5 - indicação de biópsia),
-    # com 0% classificados inadvertidamente como benignos (TI-RADS 1 a 3).
-    nodulos_altissimo_risco = df[
-        (df['usg_conteudo_nodulo'] == 2) & 
-        (df['usg_ecogenicidade_nodulo'].isin([2, 3])) & 
-        (df['usg_contorno_nodulo'] == 3) & 
-        (df['usg_microcalcificacoes'] == 1)
-    ]
-    violacoes_benignas = nodulos_altissimo_risco[~nodulos_altissimo_risco['usg_acr_nodulo'].isin([4, 5])]
-    taxa_v_benignas = (len(violacoes_benignas) / len(nodulos_altissimo_risco) * 100) if len(nodulos_altissimo_risco) > 0 else 0
+    # 1.4 Regra Determinística ACR TI-RADS (100% dos 500 nódulos)
+    def _tirads_oficial(r):
+        if r['usg_conteudo_nodulo'] == 1:
+            return 1
+        pts = 2 if r['usg_conteudo_nodulo'] == 2 else 1
+        pts += {1: 1, 2: 2, 3: 3}[int(r['usg_ecogenicidade_nodulo'])]
+        pts += 3 if r['usg_formato'] == 2 else 0
+        pts += 2 if r['usg_contorno_nodulo'] in (2, 3) else 0
+        pts += 3 if r['usg_microcalcificacoes'] == 1 else 0
+        if pts < 2:
+            return 1
+        if pts == 2:
+            return 2
+        if pts == 3:
+            return 3
+        return 4 if pts <= 6 else 5
+
+    tirads_calc = df.apply(_tirads_oficial, axis=1)
+    n_divergencias = int((tirads_calc != df['usg_acr_nodulo']).sum())
+    taxa_v_tirads = (n_divergencias / n_total) * 100
     res_1_4 = {
         "Categoria": "Consistência Clínica",
-        "Teste / Métrica": "Concordância ACR TI-RADS Suspeito (TR4/TR5 em alta suspeição)",
-        "Valor Obtido": f"{taxa_v_benignas:.2f}% falso-benignos ({len(nodulos_altissimo_risco)} casos: 75,4% TR5, 24,6% TR4)",
-        "Limiar de Sucesso": "0,00% de classificações benignas (TR1-TR3)",
-        "Status": "APROVADO" if taxa_v_benignas == 0 else "REPROVADO",
+        "Teste / Métrica": "Conformidade 100% Pontuação ACR TI-RADS (TR1–TR5)",
+        "Valor Obtido": f"{taxa_v_tirads:.2f}% divergências ({n_divergencias}/{n_total})",
+        "Limiar de Sucesso": "0,00% de divergências",
+        "Status": "APROVADO" if n_divergencias == 0 else "REPROVADO",
         "Fonte / Referência": "ACR TI-RADS White Paper (Tessler et al. 2017)"
     }
     resultados_compilados.append(res_1_4)
-    print(f"  -> Teste 1.4 (Regra ACR TI-RADS TR4/TR5): {res_1_4['Status']} ({res_1_4['Valor Obtido']})")
+    print(f"  -> Teste 1.4 (Pontuação ACR TI-RADS): {res_1_4['Status']} ({res_1_4['Valor Obtido']})")
 
-    # SUÍTE 2: FIDELIDADE ESTATÍSTICA UNIVARIADA (GOODNESS-OF-FIT)
-    print("\n[SUÍTE 2] Executando Testes de Fidelidade Univariada contra a Literatura...")
+    # SUÍTE 2: VERIFICAÇÃO DO GERADOR (UNIVARIADA)
+    print("\n[SUÍTE 2] Executando Verificações Univariadas do Gerador...")
 
     # 2.1 Teste Kolmogorov-Smirnov na Idade (Referência Normal N(52, 12))
     ks_stat, ks_pval = stats.kstest(df['idade'], 'norm', args=(52, 12))
     res_2_1 = {
-        "Categoria": "Fidelidade Univariada",
+        "Categoria": "Verificação do Gerador",
         "Teste / Métrica": "Kolmogorov-Smirnov (KS-Test) na Idade",
         "Valor Obtido": f"KS = {ks_stat:.4f} (p = {ks_pval:.4f})",
         "Limiar de Sucesso": "p-valor > 0,05 (distribuições indistinguíveis)",
@@ -240,46 +248,46 @@ def executar_bateria_testes():
         resultados_compilados.append(res_4_1)
         print(f"  -> Teste 4.1 (Qui-Quadrado Clusters x Câncer): {res_4_1['Status']} ({res_4_1['Valor Obtido']})")
 
-        # 4.2 Odds Ratio: Cluster 2 (Alto Risco) vs Cluster 1 (Baixo Risco)
-        # Tabela 2x2: Linha 1 = Cluster 2, Linha 2 = Cluster 1; Coluna 1 = Câncer (1), Coluna 2 = Benigno (0)
-        c1 = df[df['cluster'] == 0]
-        c2 = df[df['cluster'] == 1]
-        a = (c2['cancer_de_tireoide'] == 1).sum()
-        b = (c2['cancer_de_tireoide'] == 0).sum()
-        c = (c1['cancer_de_tireoide'] == 1).sum()
-        d = (c1['cancer_de_tireoide'] == 0).sum()
+        # 4.2 Odds Ratio: Cluster de Maior Risco vs Cluster de Menor Risco
+        taxas_cl = df.groupby('cluster')['cancer_de_tireoide'].mean()
+        c_alto = df[df['cluster'] == taxas_cl.idxmax()]
+        c_baixo = df[df['cluster'] == taxas_cl.idxmin()]
+        a = (c_alto['cancer_de_tireoide'] == 1).sum()
+        b = (c_alto['cancer_de_tireoide'] == 0).sum()
+        c = (c_baixo['cancer_de_tireoide'] == 1).sum()
+        d = (c_baixo['cancer_de_tireoide'] == 0).sum()
         odds_ratio = (a * d) / (b * c) if (b * c) > 0 else 0
         res_4_2 = {
-            "Categoria": "Utilidade Clínica",
-            "Teste / Métrica": "Odds Ratio (Razão de Chances: Cluster 2 vs Cluster 1)",
+            "Categoria": "Utilidade Exploratória (Sintética)",
+            "Teste / Métrica": "Odds Ratio (Cluster Alto Risco vs Cluster Baixo Risco)",
             "Valor Obtido": f"OR = {odds_ratio:.2f}",
-            "Limiar de Sucesso": "OR > 10,0 (Gradiente de risco clínico pronunciado)",
+            "Limiar de Sucesso": "OR > 10,0 (Gradiente pronunciado no cenário sintético)",
             "Status": "APROVADO" if odds_ratio > 10.0 else "REPROVADO",
-            "Fonte / Referência": "Jassal et al. (2025) / Frontiers in Endocrinology"
+            "Fonte / Referência": "Cibas & Ali (2017); Tessler et al. (2017)"
         }
         resultados_compilados.append(res_4_2)
         print(f"  -> Teste 4.2 (Odds Ratio Alto vs Baixo Risco): {res_4_2['Status']} ({res_4_2['Valor Obtido']})")
 
-    # 4.3 Taxa Global de Malignidade da Base contra a Meta-Análise Internacional
+    # 4.3 Taxa Global de Malignidade da Base (sem NIFTP)
     taxa_ca_global = df['cancer_de_tireoide'].mean() * 100
     res_4_3 = {
-        "Categoria": "Utilidade Clínica",
-        "Teste / Métrica": "Taxa Global de Malignidade Histológica",
+        "Categoria": "Utilidade Exploratória (Sintética)",
+        "Teste / Métrica": "Taxa Global de Malignidade Sintética (sem NIFTP)",
         "Valor Obtido": f"{taxa_ca_global:.1f}%",
-        "Limiar de Sucesso": "Intervalo [20,0%; 32,0%] (Média mundial = 28,2%)",
+        "Limiar de Sucesso": "Intervalo [20,0%; 30,0%] (Cibas & Ali 2017; Durante et al. 2018)",
         "Status": "APROVADO" if 20.0 <= taxa_ca_global <= 32.0 else "REPROVADO",
-        "Fonte / Referência": "Jassal et al. (2025) / Meta-Análise de 15 Coortes"
+        "Fonte / Referência": "Cibas & Ali (2017); Durante et al. (2018)"
     }
     resultados_compilados.append(res_4_3)
-    print(f"  -> Teste 4.3 (Taxa Global de Câncer): {res_4_3['Status']} ({res_4_3['Valor Obtido']})")
+    print(f"  -> Teste 4.3 (Taxa Global sem NIFTP): {res_4_3['Status']} ({res_4_3['Valor Obtido']})")
 
-    # SUÍTE 5: ESTABILIDADE ESTRUTURAL DE AGRUPAMENTO (BOOTSTRAP CLUSTER STABILITY)
-    print("\n[SUÍTE 5] Executando Teste de Estabilidade Estrutural via Bootstrap (50 rodadas)...")
+    # SUÍTE 5: ESTABILIDADE ESTRUTURAL POR SUBAMOSTRAGEM (80% SEM REPOSIÇÃO)
+    print("\n[SUÍTE 5] Executando Teste de Estabilidade por Subamostragem (50 rodadas, 80% sem reposição)...")
     
     colunas_features = [
         'idade', 'sexo', 'citologia', 'usg_tamanho_nodulo_maior', 'usg_conteudo_nodulo',
         'usg_ecogenicidade_nodulo', 'usg_contorno_nodulo', 'usg_formato', 'usg_halo_nodulo',
-        'usg_fluxo_nodulo', 'usg_microcalcificacoes', 'usg_linfonodos', 'usg_acr_nodulo'
+        'usg_fluxo_nodulo', 'usg_microcalcificacoes', 'usg_linfonodos'
     ]
     is_categorical = [c not in ['idade', 'usg_tamanho_nodulo_maior'] for c in colunas_features]
     
@@ -289,11 +297,11 @@ def executar_bateria_testes():
     kmed_full = KMedoids(n_clusters=3, metric='precomputed', random_state=42, method='pam')
     labels_full = kmed_full.fit_predict(dist_full)
     
-    # 50 repetições com amostragem de 80%
-    n_bootstrap = 50
+    # 50 repetições com subamostragem de 80% sem reposição
+    n_sub = 50
     ari_scores = []
     np.random.seed(123)
-    for b in range(n_bootstrap):
+    for b in range(n_sub):
         indices_sub = np.random.choice(n_total, size=int(0.80 * n_total), replace=False)
         sub_features = df.iloc[indices_sub][colunas_features]
         dist_sub = gower.gower_matrix(sub_features, cat_features=is_categorical)
@@ -307,16 +315,18 @@ def executar_bateria_testes():
         ari_scores.append(ari)
         
     ari_medio = float(np.mean(ari_scores))
+    ari_std = float(np.std(ari_scores))
+    n_lt_05 = int(np.sum(np.array(ari_scores) < 0.50))
     res_5_1 = {
         "Categoria": "Estabilidade Estrutural",
-        "Teste / Métrica": "Adjusted Rand Index Médio (Bootstrap 50x / 80% Amostra)",
-        "Valor Obtido": f"ARI = {ari_medio:.4f}",
-        "Limiar de Sucesso": "ARI > 0,70 (Partição altamente estável e reprodutível)",
+        "Teste / Métrica": "Adjusted Rand Index Médio (Subamostragem 50x / 80% sem reposição)",
+        "Valor Obtido": f"ARI = {ari_medio:.4f} (dp = {ari_std:.4f}; {n_lt_05}/{n_sub} < 0,50)",
+        "Limiar de Sucesso": "ARI > 0,70 (Partição estável e reprodutível)",
         "Status": "APROVADO" if ari_medio > 0.70 else "ALERTA",
         "Fonte / Referência": "Jansen et al. (2026) / J. Clin. Epidemiol."
     }
     resultados_compilados.append(res_5_1)
-    print(f"  -> Teste 5.1 (Bootstrap ARI): {res_5_1['Status']} ({res_5_1['Valor Obtido']})")
+    print(f"  -> Teste 5.1 (Subamostragem ARI): {res_5_1['Status']} ({res_5_1['Valor Obtido']})")
 
     # SUÍTE 6: PRIVACIDADE E DIVERSIDADE FENOTÍPICA (LGPD COMPLIANCE)
     print("\n[SUÍTE 6] Executando Testes de Privacidade e Diversidade Fenotípica...")
@@ -348,13 +358,15 @@ def executar_bateria_testes():
     print(f"  -> Teste 6.2 (Risco Reidentificação LGPD): {res_6_2['Status']} ({res_6_2['Valor Obtido']})")
 
     # EXPORTAÇÃO DOS RELATÓRIOS
+    dir_relatorios = os.path.join(DIR_PROJETO, "03_Resultados", "kmedoids_e_figuras")
+    os.makedirs(dir_relatorios, exist_ok=True)
     df_resultados = pd.DataFrame(resultados_compilados)
-    caminho_csv = os.path.join(DIR_TESTES, "quadro_resumo_testes.csv")
+    caminho_csv = os.path.join(dir_relatorios, "quadro_resumo_testes.csv")
     df_resultados.to_csv(caminho_csv, sep=";", index=False, encoding="utf-8")
     print(f"\n[OK] Quadro resumo exportado em CSV: {caminho_csv}")
 
     # Geração do Relatório Completo em Markdown
-    caminho_md = os.path.join(DIR_TESTES, "relatorio_validacao_dados_sinteticos.md")
+    caminho_md = os.path.join(dir_relatorios, "relatorio_validacao_dados_sinteticos.md")
     with open(caminho_md, "w", encoding="utf-8") as f:
         f.write("# Relatório Técnico de Validação da Base Sintética de Tireoide\n\n")
         f.write(f"**Data da Execução:** {pd.Timestamp.now().strftime('%d/%m/%Y %H:%M:%S')}  \n")

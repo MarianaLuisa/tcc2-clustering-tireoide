@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 from sklearn.metrics import silhouette_score, adjusted_rand_score
-from sklearn.preprocessing import StandardScaler
+from sklearn.preprocessing import StandardScaler, OrdinalEncoder
 from sklearn.cluster import AgglomerativeClustering
 from sklearn_extra.cluster import KMedoids
 from kmodes.kprototypes import KPrototypes
@@ -29,10 +29,15 @@ plt.rcParams['font.sans-serif'] = 'DejaVu Sans'
 plt.rcParams['axes.edgecolor'] = '#cccccc'
 plt.rcParams['axes.linewidth'] = 0.8
 
-DIR_SAIDA = os.path.join("resultados", "comparacao_algoritmos")
+DIR_ATUAL = os.path.dirname(os.path.abspath(__file__))
+DIR_PROJETO = os.path.dirname(DIR_ATUAL)
+
+DIR_SAIDA = os.path.join(DIR_PROJETO, "03_Resultados", "comparacao_4_algoritmos")
 os.makedirs(DIR_SAIDA, exist_ok=True)
 
-ARQUIVO_CSV = "nodulos_sinteticos_500.csv"
+ARQUIVO_CSV = os.path.join(DIR_PROJETO, "01_Dados_e_Geracao", "nodulos_sinteticos_500.csv")
+if not os.path.exists(ARQUIVO_CSV):
+    ARQUIVO_CSV = "nodulos_sinteticos_500.csv"
 
 
 def carregar_dados():
@@ -51,9 +56,9 @@ def carregar_dados():
         'usg_halo_nodulo',
         'usg_fluxo_nodulo',
         'usg_microcalcificacoes',
-        'usg_linfonodos',
-        'usg_acr_nodulo'
+        'usg_linfonodos'
     ]
+    # Nota: usg_acr_nodulo é derivado dos 5 descritores acima e fica fora da distância para evitar peso duplicado.
     
     colunas_continuas = ['idade', 'usg_tamanho_nodulo_maior']
     colunas_categoricas = [c for c in colunas_features if c not in colunas_continuas]
@@ -135,24 +140,24 @@ def executar_kprototypes(df_features, colunas_features, colunas_categoricas, dis
 
 
 def executar_lca(df_features, colunas_continuas, colunas_categoricas, dist_matrix, k_range=range(2, 7)):
-    print("\n[6] Executando Análise de Classes Latentes (LCA / StepMix)...")
+    print("\n[6] Executando Análise de Classes Latentes (LCA / StepMix com OrdinalEncoder)...")
     
     scaler = StandardScaler()
     X_cont = scaler.fit_transform(df_features[colunas_continuas])
     
-    # Codificação binária/one-hot para as variáveis categóricas
-    df_cat_encoded = pd.get_dummies(df_features[colunas_categoricas], drop_first=False).astype(float)
-    X_cat = df_cat_encoded.values
+    # Codificação ordinal 0..C-1 exigida pelo modelo categórico do StepMix
+    encoder = OrdinalEncoder()
+    X_cat = encoder.fit_transform(df_features[colunas_categoricas])
     
     n_cont = X_cont.shape[1]
     n_cat = X_cat.shape[1]
     
-    # Matriz concatenada de atributos contínuos + binários
+    # Matriz concatenada de atributos contínuos + categóricos
     X = np.hstack([X_cont, X_cat])
     
     measurement = {
-        'continuous': {'model': 'continuous', 'n_columns': n_cont},
-        'binary': {'model': 'binary', 'n_columns': n_cat}
+        'continuas': {'model': 'continuous', 'n_columns': n_cont},
+        'categoricas': {'model': 'categorical', 'n_columns': n_cat}
     }
     
     bics = {}
@@ -164,12 +169,14 @@ def executar_lca(df_features, colunas_continuas, colunas_categoricas, dist_matri
         model = StepMix(
             n_components=k,
             measurement=measurement,
+            n_init=20,
+            max_iter=1000,
             random_state=42,
-            max_iter=300,
             verbose=0
         )
         model.fit(X)
         labels = model.predict(X)
+        probs = model.predict_proba(X)
         
         bic_val = model.bic(X)
         aic_val = model.aic(X)
@@ -178,7 +185,7 @@ def executar_lca(df_features, colunas_continuas, colunas_categoricas, dist_matri
         bics[k] = bic_val
         aics[k] = aic_val
         sil_scores[k] = sil
-        modelos[k] = (labels, model.predict_proba(X))
+        modelos[k] = (labels, probs)
         
         print(f"    - k = {k}: BIC = {bic_val:.2f} | AIC = {aic_val:.2f} | Silhueta (Gower) = {sil:.4f}")
         
@@ -263,6 +270,8 @@ def gerar_graficos_e_tabelas(df_original, dist_matrix, scores_km, scores_hier, s
             prop = (n_total / len(df_res)) * 100
             n_cancer = (sub['cancer_de_tireoide'] == 1).sum()
             taxa_cancer = (n_cancer / n_total) * 100
+            n_com_niftp = (sub['neoplasia_com_niftp'] == 1).sum() if 'neoplasia_com_niftp' in sub.columns else n_cancer
+            taxa_com_niftp = (n_com_niftp / n_total) * 100
             n_bethesda4 = (sub['citologia'] == 4).sum()
             prop_b4 = (n_bethesda4 / n_total) * 100
             
@@ -271,7 +280,8 @@ def gerar_graficos_e_tabelas(df_original, dist_matrix, scores_km, scores_hier, s
                 'Cluster': f"Cluster {cl}",
                 'N_Pacientes': n_total,
                 'Proporcao (%)': round(prop, 1),
-                'Malignidade (%)': round(taxa_cancer, 1),
+                'Malignidade_Sem_NIFTP (%)': round(taxa_cancer, 1),
+                'Neoplasia_Com_NIFTP (%)': round(taxa_com_niftp, 1),
                 'Bethesda_IV (%)': round(prop_b4, 1),
                 'Idade_Media': round(sub['idade'].mean(), 1),
                 'Tamanho_Medio_cm': round(sub['usg_tamanho_nodulo_maior'].mean(), 2)
