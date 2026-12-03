@@ -11,8 +11,9 @@ Metodologia_Scripts_Resultados/
 │   ├── nodulos_sinteticos_500.csv     # Base analítica gerada (13 atributos + desfecho oculto)
 │   └── requirements.txt               # Dependências Python do ambiente
 ├── 02_Scripts_Clustering/
-│   ├── pipeline_clustering.py         # Pipeline K-Medoids (Gower), Hierárquico, PCA e MDS
-│   └── executar_comparacao_algoritmos.py  # Comparação dos 4 paradigmas (k=2..6) e ARI
+│   ├── pipeline_clustering.py             # Pipeline K-Medoids (Gower), Hierárquico, PCA e MDS
+│   ├── executar_comparacao_algoritmos.py  # Comparação dos 4 paradigmas (k=2..6) e ARI
+│   └── executar_testes_validacao.py       # Checagens de consistência clínica, diversidade e utilidade
 └── 03_Resultados/
     ├── comparacao_4_algoritmos/       # Métricas e estratificação dos 4 algoritmos
     └── kmedoids_e_figuras/            # Figuras principais e perfis clínicos (K-Medoids)

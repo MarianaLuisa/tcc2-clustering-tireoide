@@ -48,7 +48,7 @@ def gerar_base_nodulos_sinteticos(n_amostras=200, random_state=42):
         idades.append(idade)
         
         if perfil == 1:
-            # === PERFIL 1: Baixo Risco Ultrassonográfico ===
+            # PERFIL 1: Baixo Risco Ultrassonográfico
             tamanho = round(np.random.uniform(1.2, 3.8), 1)
             citologia = np.random.choice([3, 4], p=[0.65, 0.35])  # Maioria Bethesda III
             conteudo = np.random.choice([1, 2, 3], p=[0.20, 0.30, 0.50]) # Bastante misto/espongiforme
@@ -66,7 +66,7 @@ def gerar_base_nodulos_sinteticos(n_amostras=200, random_state=42):
             diag = "Bócio Coloide / Nódulo Hiperplásico" if ca == 0 else "Carcinoma Papilífero Variante Folicular"
             
         elif perfil == 2:
-            # === PERFIL 2: Suspeita de Padrão Folicular (Bethesda IV predominante) ===
+            # PERFIL 2: Suspeita de Padrão Folicular (Bethesda IV predominante)
             tamanho = round(np.random.uniform(1.5, 4.5), 1)
             citologia = np.random.choice([3, 4], p=[0.30, 0.70])  # Maioria Bethesda IV
             conteudo = np.random.choice([2, 3], p=[0.85, 0.15]) # Predomínio Sólido
@@ -87,7 +87,7 @@ def gerar_base_nodulos_sinteticos(n_amostras=200, random_state=42):
                 diag = np.random.choice(["Carcinoma Folicular", "NIFTP (Neoplasia Folicular Não-Invasiva)"])
                 
         else:
-            # === PERFIL 3: Alto Risco Ultrassonográfico (Suspeita Clássica de Malignidade) ===
+            # PERFIL 3: Alto Risco Ultrassonográfico (Suspeita Clássica de Malignidade)
             tamanho = round(np.random.uniform(0.9, 3.2), 1)
             citologia = np.random.choice([3, 4], p=[0.50, 0.50]) # Indeterminado, mas USG muito suspeito
             conteudo = 2 # Sólido

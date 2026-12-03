@@ -1,12 +1,10 @@
 """
-==============================================================================
 TCC II - Informática Biomédica (UFCSPA)
 Script de Comparação Metodológica de 4 Algoritmos de Agrupamento
 1. K-Medoids (PAM com Métrica de Dissimilaridade de Gower)
 2. Agrupamento Hierárquico Aglomerativo (Average Linkage com Gower)
 3. K-Prototypes (kmodes - Otimização Direta em Dados Mistos)
 4. Análise de Classes Latentes (LCA / StepMix - Modelagem Probabilística)
-==============================================================================
 """
 
 import os

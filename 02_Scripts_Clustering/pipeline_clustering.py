@@ -41,9 +41,7 @@ plt.rcParams['axes.linewidth'] = 0.8
 DIR_RESULTADOS = "resultados"
 os.makedirs(DIR_RESULTADOS, exist_ok=True)
 
-# ==============================================================================
 # 1. CARGA E SEPARAÇÃO DAS VARIÁVEIS
-# ==============================================================================
 def carregar_e_preparar_dados(caminho_csv):
     """
     Carrega a base de nódulos e separa as variáveis em:
@@ -86,9 +84,7 @@ def carregar_e_preparar_dados(caminho_csv):
     print(f"    Variáveis de agrupamento selecionadas ({len(colunas_features)}): {colunas_features}")
     return df, df_features, is_categorical, colunas_features, colunas_desfecho
 
-# ==============================================================================
 # 2. CÁLCULO DA MATRIZ DE DISSIMILARIDADE DE GOWER
-# ==============================================================================
 def calcular_matriz_gower(df_features, is_categorical):
     """
     Calcula a matriz de dissimilaridade de Gower para integrar
@@ -103,9 +99,7 @@ def calcular_matriz_gower(df_features, is_categorical):
     print(f"    Matriz gerada com formato: {dist_matrix.shape} (distâncias entre 0.0 e 1.0)")
     return dist_matrix
 
-# ==============================================================================
 # 3. DETERMINAÇÃO DO NÚMERO ÓTIMO DE CLUSTERS (COEFICIENTE DE SILHUETA)
-# ==============================================================================
 def avaliar_numero_clusters(dist_matrix, dir_saida, k_min=2, k_max=6):
     """
     Avalia a qualidade dos agrupamentos para k de 2 a 6 utilizando o Coeficiente de Silhueta.
@@ -147,9 +141,7 @@ def avaliar_numero_clusters(dist_matrix, dir_saida, k_min=2, k_max=6):
     
     return melhor_k
 
-# ==============================================================================
 # 4. EXECUÇÃO DO K-MEDOIDS (ALGORITMO PRINCIPAL)
-# ==============================================================================
 def executar_kmedoids(dist_matrix, n_clusters=3):
     """
     Ajusta o algoritmo K-Medoids (PAM) usando a matriz pré-computada de Gower.
@@ -166,9 +158,7 @@ def executar_kmedoids(dist_matrix, n_clusters=3):
     print(f"    Índices dos Medoides Reais na base: {medoid_indices.tolist()}")
     return labels, medoid_indices, score_final
 
-# ==============================================================================
 # 5. EXECUÇÃO DO AGRUPAMENTO HIERÁRQUICO AGLOMERATIVO (COMPLEMENTAR)
-# ==============================================================================
 def executar_hierarquico(dist_matrix, dir_saida, n_clusters=3):
     """
     Gera o dendrograma hierárquico a partir da matriz de Gower (Average Linkage)
@@ -202,9 +192,7 @@ def executar_hierarquico(dist_matrix, dir_saida, n_clusters=3):
     print(f"    Silhueta do Hierárquico (k={n_clusters}): {score_hier:.4f}")
     return labels_hierarquico
 
-# ==============================================================================
 # 6. VISUALIZAÇÃO GRÁFICA DOS CLUSTERS EM 2D (PCA E MDS)
-# ==============================================================================
 def visualizar_clusters(df_original, df_features, dist_matrix, labels, medoid_indices, dir_saida):
     """
     Gera duas projeções bidimensionais:
@@ -291,9 +279,7 @@ def visualizar_clusters(df_original, df_features, dist_matrix, labels, medoid_in
     plt.close()
     print(f"    Projeção MDS 2D salva em: {os.path.join(dir_saida, nome_mds)}")
 
-# ==============================================================================
 # 7. CARACTERIZAÇÃO CLÍNICA DOS CLUSTERS E VALIDAÇÃO EXTERNA
-# ==============================================================================
 def caracterizar_clusters(df_original, labels, medoid_indices, dir_saida):
     """
     Gera tabela descritiva clínica cruzando cada cluster com as variáveis morfológicas,
@@ -360,9 +346,7 @@ def caracterizar_clusters(df_original, labels, medoid_indices, dir_saida):
     df_analise.to_csv(caminho_base_raiz, sep=";", index=False, encoding="utf-8")
     print(f"    Base com clusters gravada em: {caminho_base_exec}")
 
-# ==============================================================================
 # FLUXO PRINCIPAL
-# ==============================================================================
 def main():
     import sys
     if len(sys.argv) > 1:
