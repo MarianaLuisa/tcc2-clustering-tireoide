@@ -74,9 +74,9 @@ Principais bibliotecas utilizadas: `numpy`, `pandas`, `gower`, `scikit-learn`, `
 
 ## Correspondência com o artigo (Capítulo 4 do TCC)
 
-Os arquivos numeram os grupos a partir de zero; o artigo numera a partir de um. No K-Medoids ($k = 3$):
+Em `comparacao_4_algoritmos/` e em `nodulos_com_clusters_atribuidos.csv`, a coluna de cluster começa em 0; o artigo numera a partir de 1, como `perfil_clinico_clusters.csv`. No K-Medoids ($k = 3$):
 
-| Arquivo | Artigo | Interpretação | Nódulos | Malignidade sem / com NIFTP |
+| Arquivos com início em 0 | Artigo e `perfil_clinico_clusters.csv` | Interpretação | Nódulos | Malignidade sem / com NIFTP |
 |---|---|---|---|---|
 | Cluster 1 | Cluster 2 | Baixo Risco | 215 (43,0%) | 7,4% / 9,8% |
 | Cluster 0 | Cluster 1 | Padrão Folicular | 189 (37,8%) | 21,7% / 30,2% |
