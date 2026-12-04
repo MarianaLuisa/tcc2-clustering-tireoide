@@ -1,15 +1,17 @@
-# Metodologia Computacional — Análise de Nódulos de Tireoide com Citologia Indeterminada (TCC II)
+# Análise do Comportamento de Nódulos de Tireoide com Citologia Indeterminada por Meio de Algoritmos de Agrupamento de Dados
 
-Este diretório reúne exclusivamente os dados sintéticos, scripts em Python e resultados experimentais utilizados na metodologia do Trabalho de Conclusão de Curso (Bacharelado em Informática Biomédica — UFCSPA).
+Código, base sintética e resultados do Trabalho de Conclusão de Curso de Mariana Luísa Gonçalves da Silva (Bacharelado em Informática Biomédica, UFCSPA, 2026). Orientação: Profa. Dra. Ana Trindade Winck. Coorientação: Profa. Dra. Lenara Golbert e Me. Luciano Costa Blomberg.
+
+Os dados são **sintéticos**: foram gerados a partir de premissas definidas pelos autores, inspiradas no ACR TI-RADS, no Sistema Bethesda e nas diretrizes da ATA. Não há dados de pacientes reais neste repositório. Os resultados mostram a capacidade dos algoritmos de recuperar perfis simulados, e não uma descoberta clínica.
 
 ## Estrutura do Diretório
 
 ```text
-Metodologia_Scripts_Resultados/
+tcc2-clustering-tireoide/
 ├── 01_Dados_e_Geracao/
 │   ├── gerar_dados_sinteticos.py      # Geração da base sintética (500 nódulos, seed=42)
-│   ├── nodulos_sinteticos_500.csv     # Base analítica gerada (13 atributos + desfecho oculto)
-│   └── requirements.txt               # Dependências Python do ambiente
+│   └── nodulos_sinteticos_500.csv     # Base gerada: 12 atributos usados no agrupamento,
+│                                      # escore ACR TI-RADS (só descritivo) e desfechos ocultos
 ├── 02_Scripts_Clustering/
 │   ├── pipeline_clustering.py             # Pipeline K-Medoids (Gower), Hierárquico, PCA e MDS
 │   ├── executar_comparacao_algoritmos.py  # Comparação dos 4 paradigmas (k=2..6) e ARI
@@ -18,7 +20,8 @@ Metodologia_Scripts_Resultados/
 │   └── executar_testes_validacao.py       # Checagens de consistência clínica, diversidade e estabilidade
 └── 03_Resultados/
     ├── comparacao_4_algoritmos/       # Métricas e estratificação dos 4 algoritmos
-    └── kmedoids_e_figuras/            # Figuras principais e perfis clínicos (K-Medoids)
+    └── kmedoids_e_figuras/            # Figuras, perfis clínicos (K-Medoids) e relatório de validação
+requirements.txt                       # Dependências Python (versões usadas no TCC)
 ```
 
 ## Ambiente e Dependências
@@ -26,7 +29,7 @@ Metodologia_Scripts_Resultados/
 Instale as bibliotecas necessárias em um ambiente Python:
 
 ```bash
-pip install -r 01_Dados_e_Geracao/requirements.txt
+pip install -r requirements.txt
 ```
 
 Principais bibliotecas utilizadas: `numpy`, `pandas`, `gower`, `scikit-learn`, `scikit-learn-extra`, `scipy`, `kmodes`, `stepmix` e `matplotlib`.
@@ -68,3 +71,19 @@ Principais bibliotecas utilizadas: `numpy`, `pandas`, `gower`, `scikit-learn`, `
 * `03_Resultados/comparacao_4_algoritmos/perfis_latentes_semente_42.csv`: perfis latentes geradores da semente 42 salvos em arquivo separado (mantidos fora de `nodulos_sinteticos_500.csv`).
 * `03_Resultados/comparacao_4_algoritmos/sensibilidade_30_sementes.csv`: ARI frente aos perfis latentes e seleção por BIC em 30 sementes independentes (0 a 29).
 * `03_Resultados/kmedoids_e_figuras/`: curvas de silhueta, dendrograma hierárquico, projeções PCA/MDS e perfil clínico detalhado dos clusters do K-Medoids.
+
+## Correspondência com o artigo (Capítulo 4 do TCC)
+
+Os arquivos numeram os grupos a partir de zero; o artigo numera a partir de um. No K-Medoids ($k = 3$):
+
+| Arquivo | Artigo | Interpretação | Nódulos | Malignidade sem / com NIFTP |
+|---|---|---|---|---|
+| Cluster 1 | Cluster 2 | Baixo Risco | 215 (43,0%) | 7,4% / 9,8% |
+| Cluster 0 | Cluster 1 | Padrão Folicular | 189 (37,8%) | 21,7% / 30,2% |
+| Cluster 2 | Cluster 3 | Alto Risco | 96 (19,2%) | 68,8% / 68,8% |
+
+Na comparação com os perfis simulados em 30 sementes, a LCA obteve ARI médio de 0,86 e o K-Medoids de 0,52 (`03_Resultados/comparacao_4_algoritmos/resumo_analise_perfis_e_sementes.md`).
+
+## Como citar
+
+SILVA, M. L. G. **Análise do comportamento de nódulos de tireoide com citologia indeterminada por meio de algoritmos de agrupamento de dados**. Trabalho de Conclusão de Curso (Bacharelado em Informática Biomédica) – Universidade Federal de Ciências da Saúde de Porto Alegre, Porto Alegre, 2026.

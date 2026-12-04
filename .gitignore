@@ -1,0 +1,6 @@
+# Python
+__pycache__/
+*.pyc
+
+# Copias com data/hora geradas a cada execucao do pipeline
+03_Resultados/kmedoids_e_figuras/execucao_*/
