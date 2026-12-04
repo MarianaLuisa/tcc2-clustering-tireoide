@@ -148,7 +148,7 @@ def executar_bateria_testes():
         "Valor Obtido": f"KS = {ks_stat:.4f} (p = {ks_pval:.4f})",
         "Limiar de Sucesso": "p-valor > 0,05 (distribuições indistinguíveis)",
         "Status": "APROVADO" if ks_pval > 0.05 else "ALERTA (Amostra Grande)",
-        "Fonte / Referência": "Durante et al. (2018) / JAMA"
+        "Fonte / Referência": "Premissa dos autores, compatível com He et al. (2017) e Larouche et al. (2020)"
     }
     resultados_compilados.append(res_2_1)
     print(f"  -> Teste 2.1 (KS-Test Idade): {res_2_1['Status']} ({res_2_1['Valor Obtido']})")
